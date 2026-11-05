@@ -1,152 +1,129 @@
-/* ============================================
-   PRASHANT CAPTURES — main.js
-   Handles: Nav, Hamburger, Language Toggle, Hero Slider
-   ============================================ */
-
-// ---------- NAVBAR SCROLL EFFECT ----------
+/* Shared photography navigation, language controls and homepage slideshow. */
 const navbar = document.querySelector('.navbar');
-
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 50) {
-    navbar.style.boxShadow = '0 4px 20px rgba(92, 64, 51, 0.12)';
-  } else {
-    navbar.style.boxShadow = 'none';
-  }
-});
-
-// ---------- HAMBURGER MENU ----------
 const hamburger = document.getElementById('hamburger');
-const navLinks  = document.getElementById('navLinks');
+const navLinks = document.getElementById('navLinks');
+const mobileNav = window.matchMedia('(max-width: 1200px)');
 
-function openNav() {
-  navLinks.classList.add('nav-open');
-  hamburger.classList.add('open');
-  document.body.style.overflow = 'hidden';
-  if (window.lenis) window.lenis.stop();
+function setMenu(open, restoreFocus = false) {
+  navLinks.classList.toggle('nav-open', open);
+  hamburger.classList.toggle('open', open);
+  hamburger.setAttribute('aria-expanded', String(open));
+  document.body.classList.toggle('menu-open', open);
+  if (open) navLinks.querySelector('a').focus();
+  if (restoreFocus) hamburger.focus();
 }
 
-function closeNav() {
-  hamburger.classList.remove('open');
-  navLinks.classList.remove('nav-open');
-  document.body.style.overflow = '';
-  if (window.lenis) window.lenis.start();
-}
+hamburger.addEventListener('click', () => setMenu(!navLinks.classList.contains('nav-open')));
+navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+mobileNav.addEventListener('change', () => setMenu(false));
 
-hamburger.addEventListener('click', () => {
-  navLinks.classList.contains('nav-open') ? closeNav() : openNav();
-});
-
-// Close nav when a link is clicked (mobile)
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', closeNav);
-});
-
-// Close on outside click
-document.addEventListener('click', (e) => {
-  if (!navbar.contains(e.target) && navLinks.classList.contains('nav-open')) {
-    closeNav();
+document.addEventListener('keydown', event => {
+  if (!navLinks.classList.contains('nav-open')) return;
+  if (event.key === 'Escape') {
+    setMenu(false, true);
+  } else if (event.key === 'Tab') {
+    const controls = [document.getElementById('langFloat'), hamburger, ...navLinks.querySelectorAll('a')];
+    const current = controls.indexOf(document.activeElement);
+    const next = current + (event.shiftKey ? -1 : 1);
+    event.preventDefault();
+    controls[(next + controls.length) % controls.length].focus();
   }
 });
 
-// ---------- LANGUAGE TOGGLE — PERSISTENT + DUAL BUTTON ----------
-const langToggle = document.getElementById('langToggle');
-const langFloat  = document.getElementById('langFloat');
+const langButtons = [document.getElementById('langToggle'), document.getElementById('langFloat')].filter(Boolean);
+const defaultLang = document.documentElement.lang === 'ja' ? 'jp' : 'en';
 
-let currentLang = localStorage.getItem('lang') || 'en';
+function storedLanguage() {
+  try { return localStorage.getItem('lang'); } catch { return null; }
+}
+
+function storeLanguage(lang) {
+  try { localStorage.setItem('lang', lang); } catch { /* Language still works for this page. */ }
+}
+
+const urlLang = new URLSearchParams(location.search).get('lang');
+let currentLang = urlLang === 'ja' ? 'jp' : urlLang === 'en' ? 'en' : storedLanguage();
+if (currentLang !== 'en' && currentLang !== 'jp') currentLang = defaultLang;
+if (urlLang === 'ja' || urlLang === 'en') storeLanguage(currentLang);
 
 function applyLanguage(lang) {
-  // Tell the browser (fonts, line breaking, screen readers) which language is showing
   document.documentElement.lang = lang === 'jp' ? 'ja' : 'en';
-
-  // Swap textContent for all elements with data-en / data-jp
-  document.querySelectorAll('[data-en]').forEach(el => {
+  document.querySelectorAll('[data-en][data-jp]').forEach(el => {
     el.textContent = el.dataset[lang];
   });
-
-  // Swap placeholder attributes for bilingual form fields
+  const suffix = lang === 'jp' ? 'Jp' : 'En';
   document.querySelectorAll('[data-placeholder-en]').forEach(el => {
-    el.placeholder = lang === 'en' ? el.dataset.placeholderEn : el.dataset.placeholderJp;
+    el.placeholder = el.dataset['placeholder' + suffix];
   });
-
-  // Label shows the language you can switch TO
-  const label = lang === 'en' ? '日本語' : 'EN';
-  if (langToggle) langToggle.textContent = label;
-  if (langFloat)  langFloat.textContent  = label;
+  document.querySelectorAll('[data-label-en]').forEach(el => {
+    el.setAttribute('aria-label', el.dataset['label' + suffix]);
+  });
+  document.querySelectorAll('[data-href-en]').forEach(el => {
+    el.href = el.dataset['href' + suffix];
+  });
+  langButtons.forEach(button => {
+    button.textContent = lang === 'jp' ? 'EN' : '日本語';
+    button.lang = lang === 'jp' ? 'en' : 'ja';
+    button.setAttribute('aria-label', lang === 'jp' ? 'Read in English' : '日本語で読む');
+  });
+  document.dispatchEvent(new Event('site:language'));
 }
+
+hamburger.setAttribute('aria-controls', navLinks.id);
+hamburger.setAttribute('aria-expanded', 'false');
+hamburger.dataset.labelEn = 'Menu';
+hamburger.dataset.labelJp = 'メニュー';
+navbar.querySelectorAll('a.active').forEach(link => {
+  if (new URL(link.href).pathname === location.pathname) link.setAttribute('aria-current', 'page');
+});
 
 applyLanguage(currentLang);
+langButtons.forEach(button => button.addEventListener('click', () => {
+  currentLang = currentLang === 'en' ? 'jp' : 'en';
+  storeLanguage(currentLang);
+  if (urlLang === 'ja' || urlLang === 'en') {
+    const url = new URL(location.href);
+    url.searchParams.set('lang', currentLang === 'jp' ? 'ja' : 'en');
+    history.replaceState(null, '', url);
+  }
+  applyLanguage(currentLang);
+}));
 
-if (langToggle) {
-  langToggle.addEventListener('click', () => {
-    currentLang = currentLang === 'en' ? 'jp' : 'en';
-    localStorage.setItem('lang', currentLang);
-    applyLanguage(currentLang);
-  });
-}
-
-if (langFloat) {
-  langFloat.addEventListener('click', () => {
-    currentLang = currentLang === 'en' ? 'jp' : 'en';
-    localStorage.setItem('lang', currentLang);
-    applyLanguage(currentLang);
-  });
-}
-
-// ---------- HERO SLIDER ----------
-(function () {
-  const slides = document.querySelectorAll('.hero-slide');
-  const dots   = document.querySelectorAll('.hero-dot');
-  if (!slides.length) return;
-
+(() => {
+  const hero = document.getElementById('hero');
+  if (!hero) return;
+  const slides = [...hero.querySelectorAll('.hero-slide')];
+  const dots = [...hero.querySelectorAll('.hero-dot')];
   let current = 0;
-  let timer   = null;
 
-  function goTo(i) {
-    slides[current].classList.remove('active');
-    dots[current].classList.remove('active');
-    current = (i + slides.length) % slides.length;
-    slides[current].classList.add('active');
-    dots[current].classList.add('active');
+  function select(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === current);
+      slide.setAttribute('aria-hidden', String(i !== current));
+      if (i === current) slide.querySelector('img').hidden = false;
+      dots[i].classList.toggle('active', i === current);
+      dots[i].setAttribute('aria-pressed', String(i === current));
+    });
   }
 
-  function startAuto() {
-    timer = setInterval(() => goTo(current + 1), 8000);
-  }
-
-  function resetAuto() {
-    clearInterval(timer);
-    startAuto();
-  }
-
-  // Dot navigation
-  dots.forEach((dot, i) => {
-    dot.addEventListener('click', () => { goTo(i); resetAuto(); });
+  dots.forEach((dot, index) => dot.addEventListener('click', () => select(index)));
+  hero.querySelector('.hero-dots').addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    select(current + (event.key === 'ArrowRight' ? 1 : -1));
+    dots[current].focus();
   });
 
-  // Keyboard navigation (ArrowLeft / ArrowRight)
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft')  { goTo(current - 1); resetAuto(); }
-    if (e.key === 'ArrowRight') { goTo(current + 1); resetAuto(); }
-  });
-
-  // Touch swipe on hero
-  const heroEl = document.querySelector('.hero');
-  if (heroEl) {
-    let touchStartX = 0;
-    heroEl.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-    heroEl.addEventListener('touchend', (e) => {
-      const diff = touchStartX - e.changedTouches[0].screenX;
-      if (Math.abs(diff) > 50) {
-        diff > 0 ? (goTo(current + 1), resetAuto()) : (goTo(current - 1), resetAuto());
-      }
-    }, { passive: true });
-
-    // Pause on hover
-    heroEl.addEventListener('mouseenter', () => clearInterval(timer));
-    heroEl.addEventListener('mouseleave', startAuto);
-  }
-
-  startAuto();
-}());
+  let start;
+  hero.addEventListener('touchstart', event => { start = event.changedTouches[0]; }, { passive: true });
+  hero.addEventListener('touchend', event => {
+    if (!start) return;
+    const touch = event.changedTouches[0];
+    const x = touch.clientX - start.clientX;
+    const y = touch.clientY - start.clientY;
+    if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y)) select(current + (x < 0 ? 1 : -1));
+    start = undefined;
+  }, { passive: true });
+  select(0);
+})();

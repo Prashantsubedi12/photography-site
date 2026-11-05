@@ -9,7 +9,8 @@
   --color-bg-primary:    #F5F1E8;
   --color-bg-white:      #FFFFFF;
   --color-brown:         #5C4033;
-  --color-tan:           #8B6F47;
+  --color-tan:           #795D36;
+  --color-on-dark-muted: #E5C8A6;
   --color-text-dark:     #3E2723;
   --color-text-muted:    #666666;
   --color-border:        #D9D0C0;
@@ -352,7 +353,7 @@ footer {
 }
 
 .footer-bottom p {
-  color: rgba(245,241,232,0.5);
+  color: rgba(245,241,232,0.78);
   font-size: 0.8rem;
 }
 
@@ -387,8 +388,7 @@ footer {
 /* ---------- HERO ---------- */
 .hero {
   position: relative;
-  height: 100vh;
-  min-height: 600px;
+  min-height: max(520px, calc(90svh - var(--nav-height)));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -396,25 +396,14 @@ footer {
   margin-top: var(--nav-height);
 }
 
-.hero-bg {
-  position: absolute;
-  inset: 0;
-}
-
-.hero-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-}
-
 .hero-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(62, 39, 35, 0.3) 0%,
-    rgba(62, 39, 35, 0.6) 100%
+    rgba(31, 17, 12, 0.26) 0%,
+    rgba(31, 17, 12, 0.62) 55%,
+    rgba(31, 17, 12, 0.62) 100%
   );
 }
 
@@ -474,30 +463,6 @@ footer {
 }
 
 /* Scroll indicator */
-.hero-scroll {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
-}
-
-.hero-scroll span {
-  display: block;
-  width: 1px;
-  height: 60px;
-  background: linear-gradient(to bottom, rgba(245,241,232,0), rgba(245,241,232,0.8));
-  margin: 0 auto;
-  animation: scrollLine 2s ease-in-out infinite;
-}
-
-@keyframes scrollLine {
-  0%   { transform: scaleY(0); transform-origin: top; }
-  50%  { transform: scaleY(1); transform-origin: top; }
-  51%  { transform: scaleY(1); transform-origin: bottom; }
-  100% { transform: scaleY(0); transform-origin: bottom; }
-}
-
 /* --- Hero Slider --- */
 .hero-slides {
   position: absolute;
@@ -526,38 +491,37 @@ footer {
 /* --- Hero Dots (centered bottom) --- */
 .hero-dots {
   position: absolute;
-  bottom: 1.75rem;
+  bottom: 1.25rem;
   left: 50%;
   transform: translateX(-50%);
   z-index: 3;
   display: flex;
-  gap: 0.6rem;
   align-items: center;
 }
 
 .hero-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(245, 241, 232, 0.4);
-  border: none;
+  width: clamp(24px, 8vw, 44px);
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--color-bg-primary);
+  border: 0;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  padding: 0;
-  transition: all 0.3s ease;
-  /* Larger tap target via ::after */
-  position: relative;
 }
 
 .hero-dot::after {
   content: '';
-  position: absolute;
-  inset: -8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
 }
 
-.hero-dot.active {
-  background: rgba(245, 241, 232, 0.95);
-  width: 24px;
-  border-radius: 4px;
+.hero-dot.active::after {
+  width: 17px;
+  height: 5px;
 }
 
 /* ---------- FEATURED GRID ---------- */
@@ -644,7 +608,7 @@ footer {
   gap: var(--space-md);
 }
 
-.service-card {
+.services-teaser .service-card {
   background: var(--color-bg-white);
   border-radius: var(--radius-lg);
   padding: var(--space-md);
@@ -653,7 +617,7 @@ footer {
   transition: var(--transition);
 }
 
-.service-card:hover {
+.services-teaser .service-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 20px 40px rgba(92, 64, 51, 0.12);
   border-color: var(--color-tan);
@@ -664,7 +628,7 @@ footer {
   margin-bottom: var(--space-sm);
 }
 
-.service-card h3 {
+.services-teaser .service-card h3 {
   color: var(--color-brown);
   margin-bottom: 0.75rem;
   font-size: 1.2rem;
@@ -724,7 +688,7 @@ footer {
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-tan);
+  color: var(--color-on-dark-muted);
   margin-bottom: 1.5rem;
 }
 
@@ -850,7 +814,7 @@ footer {
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-tan);
+  color: var(--color-on-dark-muted);
   margin-bottom: 1.25rem;
 }
 
@@ -899,35 +863,6 @@ footer {
    GSAP ANIMATION SUPPORT
    ============================================ */
 
-/* Hide split-line overflow for clean line reveals */
-.split-line {
-  overflow: hidden;
-}
-
-/* Image reveal wrappers need clipping */
-.about-img-wrap,
-.about-snippet-img {
-  overflow: hidden;
-}
-
-/* Smooth scroll base (Lenis) */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
 /* Reduced motion — disable all animations */
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -944,58 +879,190 @@ html.lenis body {
 .nav-dev-link {
   font-style: italic;
   color: var(--color-tan) !important;
-  opacity: 0.85;
-  transition: opacity 0.2s;
 }
-.nav-dev-link:hover { opacity: 1; }
+.nav-dev-link:hover { text-decoration: underline; }
 
-/* Announcement bar — homepage hero */
-.dev-bar {
-  position: fixed;
-  top: var(--nav-height);
-  left: 0;
-  right: 0;
-  z-index: 98;
-  background: rgba(92, 64, 51, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(139, 111, 71, 0.35);
-  padding: 9px 24px;
-  display: flex;
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Seasonal photography features and service landing page */
+.season-feature {
+  padding: clamp(2.25rem, 6vw, 4rem) 0;
+  background: #efe5d6;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.season-feature-inner,
+.season-hero-inner {
+  display: grid;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  transition: transform 0.35s ease, opacity 0.35s ease;
+  gap: clamp(1.5rem, 5vw, 4rem);
 }
-.dev-bar.dev-bar--hidden {
-  transform: translateY(-100%);
-  opacity: 0;
-  pointer-events: none;
+
+.season-feature-inner {
+  grid-template-columns: minmax(0, 1fr) auto;
 }
-.dev-bar-text {
-  font-size: 0.82rem;
-  color: var(--color-bg-primary);
-  letter-spacing: 0.02em;
+
+.season-feature h2,
+.season-planning h2 {
+  margin-bottom: 0.75rem;
 }
-.dev-bar-text a {
-  color: inherit;
+
+.season-feature .btn {
+  justify-self: start;
+}
+
+.season-kicker {
+  margin-bottom: 0.75rem;
+  color: var(--color-brown);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.season-hero {
+  padding: clamp(2.5rem, 6vw, 6rem) 0;
+  margin-top: var(--nav-height);
+}
+
+.season-hero-inner {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+
+.season-hero h1 {
+  font-size: clamp(2.25rem, 5vw, 4.4rem);
+  margin-bottom: 1.25rem;
+  text-wrap: balance;
+}
+
+:lang(ja) .season-hero h1 {
+  font-size: clamp(1.9rem, 5vw, 4rem);
+  text-wrap: wrap;
+  word-break: auto-phrase;
+}
+
+.season-hero .btn {
+  margin-top: 1.5rem;
+}
+
+.season-note {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.season-portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 520px;
+  object-fit: cover;
+  object-position: center 42%;
+  border-radius: var(--radius-sm);
+}
+
+.season-portrait figcaption {
+  padding-top: 0.55rem;
+  color: var(--color-text-muted);
+  font-size: 0.84rem;
+}
+
+.season-planning {
+  background: var(--color-bg-white);
+}
+
+.season-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding-left: 1.2rem;
+  margin: 2rem 0;
+}
+
+.season-steps li {
+  padding: 0.8rem 0.25rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.season-steps li::marker {
+  color: var(--color-brown);
+  font-weight: 600;
+}
+
+.season-steps h3 {
+  margin-bottom: 0.6rem;
+}
+
+.season-venue-links {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+}
+
+.season-venue-links a,
+.service-details {
+  color: var(--color-brown);
+  font-size: 0.9rem;
   text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: rgba(245,241,232,0.45);
-  transition: text-decoration-color 0.2s;
+  text-underline-offset: 0.2em;
 }
-.dev-bar-text a:hover { text-decoration-color: rgba(245,241,232,0.9); }
-.dev-bar-close {
-  background: none;
-  border: none;
-  cursor: pointer;
+
+.service-details {
+  display: inline-block;
+  font-weight: 600;
+  margin-top: 0.75rem;
+}
+
+.season-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 760px) {
+  .season-feature-inner,
+  .season-hero-inner,
+  .season-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .season-portrait img {
+    max-height: 400px;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2200;
+  transform: translateY(-200%);
+  padding: 0.65rem 1rem;
+  background: var(--color-brown);
   color: var(--color-bg-primary);
-  opacity: 0.55;
-  font-size: 15px;
-  line-height: 1;
-  padding: 2px 4px;
-  margin-left: auto;
-  transition: opacity 0.2s;
-  flex-shrink: 0;
 }
-.dev-bar-close:hover { opacity: 1; }
+
+.skip-link:focus {
+  transform: none;
+}
+
+#main-content {
+  scroll-margin-top: var(--nav-height);
+}
+
+.footer-dev-link {
+  color: var(--color-bg-primary);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

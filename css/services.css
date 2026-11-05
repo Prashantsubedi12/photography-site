@@ -328,7 +328,7 @@
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-tan);
+  color: var(--color-on-dark-muted);
   margin-bottom: 1.25rem;
 }
 
@@ -421,4 +421,8 @@
   .services-cta h2 {
     font-size: clamp(1.7rem, 7vw, 2.5rem);
   }
+}
+
+.package-card[id] {
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
 }

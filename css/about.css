@@ -167,7 +167,7 @@
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-tan);
+  color: var(--color-on-dark-muted);
   margin-bottom: 1.5rem;
 }
 
@@ -338,7 +338,7 @@
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-tan);
+  color: var(--color-on-dark-muted);
   margin-bottom: 1.25rem;
 }
 
@@ -481,4 +481,10 @@
   .about-preview-strip .about-preview-item:last-child {
     display: none;
   }
+}
+
+.about-dev-link {
+  color: var(--color-brown);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }

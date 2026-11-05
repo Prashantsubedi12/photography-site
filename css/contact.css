@@ -6,7 +6,7 @@
 /* ---------- SPLIT LAYOUT ---------- */
 .contact-split {
   display: grid;
-  grid-template-columns: 1fr 42%;
+  grid-template-columns: minmax(0, 1fr) 42%;
   margin-top: var(--nav-height);
   min-height: calc(100vh - var(--nav-height));
 }
@@ -20,6 +20,7 @@
 }
 
 .contact-left-inner {
+  min-width: 0;
   max-width: 540px;
   width: 100%;
   display: flex;
@@ -384,7 +385,7 @@ a.cri-value:hover { color: #D9C7A8; }
 /* ---------- RESPONSIVE: TABLET ---------- */
 @media (max-width: 900px) {
   .contact-split {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: unset;
   }
 

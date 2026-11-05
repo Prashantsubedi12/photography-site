@@ -117,6 +117,7 @@
     overflow-y: auto;          /* scroll safety on landscape */
     overflow-x: hidden;
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
     transform: translateY(-10px);
     transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1),
@@ -126,6 +127,7 @@
 
   .nav-links.nav-open {
     opacity: 1;
+    visibility: visible;
     pointer-events: all;
     transform: translateY(0);
   }
@@ -148,6 +150,7 @@
     text-align: center;
     color: var(--color-text-dark);
     line-height: 1.2;
+    transition: color 0.2s ease;
   }
 
   .nav-links a::after {
@@ -159,13 +162,7 @@
     color: var(--color-tan);
   }
 
-  /* Lang toggle inside the fullscreen overlay */
-  .nav-links .lang-toggle {
-    margin: 1.5rem auto 0;
-    padding: 0.45rem 1.5rem;
-    font-size: 0.82rem;
-    display: block;
-  }
+  .nav-links .lang-toggle { display: none; }
 
   /* Show mobile nav right (lang button + hamburger).
      Positioned above the open overlay (z-index 999) so the ✕ stays visible to close it. */
@@ -216,8 +213,7 @@
 
   /* ======= HERO ======= */
   .hero {
-    height: 100svh;
-    min-height: 500px;
+    min-height: max(470px, calc(88svh - var(--nav-height)));
   }
 
   .hero-eyebrow {
@@ -280,15 +276,12 @@
 
   /* ======= SERVICES TEASER ======= */
   .services-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
 
-  .service-card {
+  .services-teaser .service-card {
     padding: 1.25rem;
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
     text-align: left;
   }
 
@@ -525,7 +518,6 @@
 @media print {
   .navbar,
   .hamburger,
-  .hero-scroll,
   footer {
     display: none;
   }

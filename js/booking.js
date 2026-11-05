@@ -1,418 +1,347 @@
-/* ============================================
-   PRASHANT CAPTURES — booking.js
-   6-step booking flow embedded in contact.html
-   Submits via Formspree (same endpoint as the
-   previous contact form) to prashant.captures.photo@gmail.com
-   ============================================ */
-
-(function () {
+/* Six-step photography inquiry. Formspree receives requests for manual review. */
+(() => {
   const flow = document.getElementById('bookingSteps');
   if (!flow) return;
 
-  const FORM_ENDPOINT = 'https://formspree.io/f/mzdnpaqr';
-  const TOTAL_STEPS = 6;
+  const endpoint = 'https://formspree.io/f/mzdnpaqr';
+  const byId = id => document.getElementById(id);
+  const steps = [...flow.querySelectorAll('.booking-step')];
+  const progress = flow.parentElement.querySelector('.booking-progress');
+  const submit = byId('submitBooking');
+  const error = byId('bookingError');
+  const success = byId('bookingSuccess');
+  const successText = byId('successText');
+  const nameInput = byId('b-name');
+  const emailInput = byId('b-email');
+  const peopleInput = byId('b-people');
+  const timeInput = byId('ft-time');
+  const locationInput = byId('ft-location');
+  const stepHeading = step => steps[step - 1].querySelector('.step-heading');
+  const lang = () => document.documentElement.lang === 'ja' ? 'jp' : 'en';
+  const locale = () => lang() === 'jp' ? 'ja-JP' : 'en-US';
+  const tr = (en, jp) => lang() === 'jp' ? jp : en;
 
-  const steps        = Array.from(flow.querySelectorAll('.booking-step'));
-  const progressLbl  = document.getElementById('progressLabel');
-  const progressName = document.getElementById('progressStepName');
-  const progressFill = document.getElementById('progressFill');
-  const progressBox  = document.querySelector('.booking-flow .booking-progress');
-  const successEl    = document.getElementById('bookingSuccess');
+  let step = 1;
+  let service;
+  let date;
+  let time;
+  let location;
+  let status = 'idle';
+  let receipt;
 
-  const getLang = () => localStorage.getItem('lang') || 'en';
-
-  const STEP_NAMES = {
-    en: ['Choose Your Session', 'Pick a Date', 'Pick a Time', 'Where shall we shoot?', 'A little about you', 'Review Your Booking'],
-    jp: ['セッションを選択', '日程を選択', '時間帯を選択', '撮影場所を選択', 'お客様情報', '予約内容の確認'],
-  };
-  const MONTHS = {
-    en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
-    jp: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
-  };
-  const DOW = {
-    en: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
-    jp: ['日','月','火','水','木','金','土'],
-  };
-  const WD_FULL = {
-    en: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
-    jp: ['日','月','火','水','木','金','土'],
-  };
-  const TBD = { en: 'To be discussed', jp: '後ほど相談' };
-
-  // ---- Booking state ----
-  const state = {
-    step: 1,
-    service: null,   // { name, nameJp, price }
-    date: null,      // Date | null
-    time: null,      // { name, nameJp, range } | null
-    timeCustom: '',
-    location: null,  // { name, nameJp } | null
-    locationCustom: '',
-  };
-
-  const ftTime = document.getElementById('ft-time');
-  const ftLoc  = document.getElementById('ft-location');
-
-  /* ============ STEP NAVIGATION ============ */
-  function showStep(n) {
-    state.step = n;
-    steps.forEach(s => s.classList.toggle('is-active', Number(s.dataset.step) === n));
-    const lang = getLang();
-    progressLbl.textContent  = lang === 'en' ? `Step ${n} of ${TOTAL_STEPS}` : `ステップ ${n} / ${TOTAL_STEPS}`;
-    progressName.textContent = STEP_NAMES[lang][n - 1];
-    progressFill.style.width = `${(n / TOTAL_STEPS) * 100}%`;
-    if (n === 6) buildSummary();
+  function updateProgress() {
+    byId('progressLabel').textContent = tr(`Step ${step} of ${steps.length}`, `ステップ ${step} / ${steps.length}`);
+    byId('progressStepName').textContent = stepHeading(step).textContent;
+    byId('progressFill').style.width = `${step / steps.length * 100}%`;
   }
 
-  function showError(key, show) {
-    const el = flow.querySelector(`.flow-error[data-err="${key}"]`);
-    if (el) el.classList.toggle('is-shown', show);
+  function focusHeading(heading) {
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
-  flow.querySelectorAll('[data-next]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (!validateStep(state.step)) return;
-      if (state.step < TOTAL_STEPS) showStep(state.step + 1);
-    });
-  });
-  flow.querySelectorAll('[data-back]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (state.step > 1) showStep(state.step - 1);
-    });
-  });
-
-  function setNextEnabled(stepEl, enabled) {
-    const nextBtn = stepEl.querySelector('[data-next]');
-    if (nextBtn) nextBtn.disabled = !enabled;
+  function showStep(nextStep, focus = true) {
+    step = nextStep;
+    steps.forEach((panel, index) => panel.classList.toggle('is-active', index === step - 1));
+    updateProgress();
+    if (step === 2) renderCalendar();
+    if (step === 6) buildSummary();
+    if (focus) focusHeading(stepHeading(step));
   }
 
-  /* ============ VALIDATION ============ */
-  function validateStep(step) {
-    switch (step) {
-      case 1:
-        return !!state.service; // Next is gated/disabled, always true when reachable
-      case 2:
-        return !!state.date;
-      case 3: {
-        const ok = !!state.time || ftTime.value.trim().length > 0;
-        showError('time', !ok);
-        return ok;
-      }
-      case 4: {
-        const ok = !!state.location || ftLoc.value.trim().length > 0;
-        showError('location', !ok);
-        return ok;
-      }
-      case 5:
-        return validateDetails();
-      default:
-        return true;
-    }
-  }
-
-  /* ============ GENERIC CARD SELECTION ============ */
-  function wireCardGroup(selector, onSelect) {
-    const cards = flow.querySelectorAll(selector);
-    cards.forEach(card => {
-      card.addEventListener('click', () => {
-        cards.forEach(c => c.classList.remove('is-selected'));
-        card.classList.add('is-selected');
-        onSelect(card);
-      });
-    });
-  }
-
-  // STEP 1 — service (gates the Next button)
-  wireCardGroup('.service-card', card => {
-    state.service = { name: card.dataset.service, nameJp: card.dataset.serviceJp, price: card.dataset.price };
-    setNextEnabled(steps[0], true);
-    showError('service', false);
-  });
-
-  // STEP 3 — time
-  wireCardGroup('.time-card', card => {
-    state.time = { name: card.dataset.time, nameJp: card.dataset.timeJp, range: card.dataset.range };
-    showError('time', false);
-  });
-  ftTime.addEventListener('input', () => { if (ftTime.value.trim()) showError('time', false); });
-
-  // STEP 4 — location
-  wireCardGroup('.location-card', card => {
-    state.location = { name: card.dataset.loc, nameJp: card.dataset.locJp };
-    showError('location', false);
-  });
-  ftLoc.addEventListener('input', () => { if (ftLoc.value.trim()) showError('location', false); });
-
-  /* ============ STEP 2 — CALENDAR ============ */
-  const calMonthEl = document.getElementById('calMonth');
-  const calDowEl   = document.getElementById('calDow');
-  const calDaysEl  = document.getElementById('calDays');
-  const calSelEl   = document.getElementById('calSelected');
-  const calPrev    = document.getElementById('calPrev');
-  const calNext    = document.getElementById('calNext');
-
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  let viewYear  = today.getFullYear();
-  let viewMonth = today.getMonth();
-
-  function isUnavailable(date) {
-    const dow = date.getDay();      // 1 Mon, 6 Sat — must match the legend text in contact.html
-    if (dow === 6 || dow === 1) return true;
-    if (date < today) return true;
-    return false;
-  }
-
-  function renderCalendar() {
-    const lang = getLang();
-    calMonthEl.textContent = `${MONTHS[lang][viewMonth]} ${viewYear}`;
-
-    calDowEl.innerHTML = '';
-    DOW[lang].forEach(d => {
-      const el = document.createElement('div');
-      el.className = 'calendar-dow';
-      el.textContent = d;
-      calDowEl.appendChild(el);
-    });
-
-    calDaysEl.innerHTML = '';
-    const firstDay = new Date(viewYear, viewMonth, 1).getDay();
-    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-
-    for (let i = 0; i < firstDay; i++) {
-      const blank = document.createElement('div');
-      blank.className = 'calendar-day is-empty';
-      calDaysEl.appendChild(blank);
-    }
-
-    for (let day = 1; day <= daysInMonth; day++) {
-      const date = new Date(viewYear, viewMonth, day);
-      date.setHours(0, 0, 0, 0);
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'calendar-day';
-      btn.textContent = day;
-      if (isUnavailable(date)) {
-        btn.disabled = true;
-      } else {
-        btn.addEventListener('click', () => {
-          state.date = date;
-          renderCalendar();
-          updateSelectedLabel();
-          setNextEnabled(steps[1], true);
-        });
-      }
-      if (state.date && date.getTime() === state.date.getTime()) {
-        btn.classList.add('is-selected');
-      }
-      calDaysEl.appendChild(btn);
-    }
-
-    calPrev.disabled = (viewYear === today.getFullYear() && viewMonth === today.getMonth());
-  }
-
-  function formatDate(date, lang) {
-    if (!date) return '';
-    if (lang === 'jp') {
-      return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日 (${WD_FULL.jp[date.getDay()]})`;
-    }
-    return `${WD_FULL.en[date.getDay()]}, ${MONTHS.en[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
-  }
-
-  function updateSelectedLabel() {
-    const lang = getLang();
-    if (!state.date) { calSelEl.textContent = ''; return; }
-    const prefix = lang === 'en' ? 'Selected: ' : '選択中: ';
-    calSelEl.textContent = prefix + formatDate(state.date, lang);
-  }
-
-  calPrev.addEventListener('click', () => {
-    if (calPrev.disabled) return;
-    viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; }
-    renderCalendar();
-  });
-  calNext.addEventListener('click', () => {
-    viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; }
-    renderCalendar();
-  });
-
-  /* ============ STEP 5 — DETAILS VALIDATION ============ */
-  const nameInput   = document.getElementById('b-name');
-  const emailInput  = document.getElementById('b-email');
-  const peopleInput = document.getElementById('b-people');
-
-  function toggleFieldError(input, key, show) {
-    input.classList.toggle('is-invalid', show);
-    const err = flow.querySelector(`.field-error[data-err="${key}"]`);
-    if (err) err.classList.toggle('is-shown', show);
+  function showFieldError(input, invalid) {
+    input.setAttribute('aria-invalid', String(invalid));
+    input.classList.toggle('is-invalid', invalid);
+    byId(input.getAttribute('aria-describedby')).classList.toggle('is-shown', invalid);
+    return invalid;
   }
 
   function validateDetails() {
-    let ok = true;
-    const nameOk = nameInput.value.trim().length > 0;
-    toggleFieldError(nameInput, 'name', !nameOk);
-    if (!nameOk) ok = false;
-
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
-    toggleFieldError(emailInput, 'email', !emailOk);
-    if (!emailOk) ok = false;
-
-    const peopleOk = parseInt(peopleInput.value, 10) >= 1;
-    toggleFieldError(peopleInput, 'people', !peopleOk);
-    if (!peopleOk) ok = false;
-
-    return ok;
+    const invalid = [
+      [nameInput, !nameInput.value.trim() || !nameInput.validity.valid],
+      [emailInput, !emailInput.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())],
+      [peopleInput, !peopleInput.validity.valid || !Number.isSafeInteger(peopleInput.valueAsNumber)],
+    ].filter(([input, invalid]) => showFieldError(input, invalid));
+    invalid[0]?.[0].focus();
+    return invalid.length === 0;
   }
 
-  [nameInput, emailInput, peopleInput].forEach(inp => {
-    inp.addEventListener('input', () => {
-      if (inp.classList.contains('is-invalid')) validateDetails();
+  function validateChoice(value, input, key) {
+    const invalid = !value && !input.value.trim();
+    const message = flow.querySelector(`[data-err="${key}"]`);
+    message.classList.toggle('is-shown', invalid);
+    input.setAttribute('aria-invalid', String(invalid));
+    if (invalid) input.focus();
+    return !invalid;
+  }
+
+  flow.querySelectorAll('[data-next]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (step === 2 && !validateDate()) return;
+      if (step === 3 && !validateChoice(time, timeInput, 'time')) return;
+      if (step === 4 && !validateChoice(location, locationInput, 'location')) return;
+      if (step === 5 && !validateDetails()) return;
+      showStep(step + 1);
     });
   });
 
-  /* ============ DERIVED VALUES ============ */
+  flow.querySelectorAll('[data-back]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (status === 'sending') return;
+      status = 'idle';
+      updateSubmission();
+      showStep(step - 1);
+    });
+  });
+
+  function setSelected(button, selected) {
+    button.classList.toggle('is-selected', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  }
+
+  function wireCards(selector, select, customInput, errorKey) {
+    const cards = [...flow.querySelectorAll(selector)];
+    cards.forEach(card => {
+      setSelected(card, false);
+      card.addEventListener('click', () => {
+        cards.forEach(candidate => setSelected(candidate, candidate === card));
+        select(card);
+        if (customInput) {
+          customInput.value = '';
+          validateChoice(card, customInput, errorKey);
+        }
+      });
+    });
+    customInput?.addEventListener('input', () => {
+      if (!customInput.value.trim()) return;
+      cards.forEach(card => setSelected(card, false));
+      select(null);
+      validateChoice(null, customInput, errorKey);
+    });
+  }
+
+  wireCards('.service-card', card => {
+    service = card;
+    steps[0].querySelector('[data-next]').disabled = false;
+  });
+  wireCards('.time-card', card => { time = card; }, timeInput, 'time');
+  wireCards('.location-card', card => { location = card; }, locationInput, 'location');
+
+  // Represent Osaka civil dates at UTC midnight so a visitor's timezone
+  // cannot shift the date they request or change which days count as past.
+  const tokyoDate = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit',
+  });
+  function today() {
+    const parts = Object.fromEntries(tokyoDate.formatToParts().map(({ type, value }) => [type, value]));
+    return Date.UTC(+parts.year, +parts.month - 1, +parts.day);
+  }
+
+  let month = new Date(today());
+  month.setUTCDate(1);
+  const calDays = byId('calDays');
+  const calPrev = byId('calPrev');
+  const calNext = byId('calNext');
+  const dateNext = steps[1].querySelector('[data-next]');
+
+  function formatDate(value, options = { dateStyle: 'full' }) {
+    return new Intl.DateTimeFormat(locale(), { ...options, timeZone: 'UTC' }).format(value);
+  }
+
+  function updateSelectedDate() {
+    byId('calSelected').textContent = date ? tr(`Preferred date: ${formatDate(date)}`, `ご希望日：${formatDate(date)}`) : '';
+    dateNext.disabled = !date;
+  }
+
+  function renderCalendar() {
+    const min = today();
+    const year = month.getUTCFullYear();
+    const monthIndex = month.getUTCMonth();
+    const lastDay = new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
+    byId('calMonth').textContent = formatDate(month, { year: 'numeric', month: 'long' });
+    byId('calDow').replaceChildren(...Array.from({ length: 7 }, (_, day) => {
+      const label = document.createElement('span');
+      label.className = 'calendar-dow';
+      label.textContent = formatDate(Date.UTC(2024, 0, 7 + day), { weekday: 'short' });
+      return label;
+    }));
+
+    const days = document.createDocumentFragment();
+    for (let i = 0; i < month.getUTCDay(); i++) {
+      const blank = document.createElement('span');
+      blank.className = 'calendar-day is-empty';
+      days.append(blank);
+    }
+    for (let day = 1; day <= lastDay; day++) {
+      const value = Date.UTC(year, monthIndex, day);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'calendar-day';
+      button.textContent = day;
+      button.setAttribute('aria-label', formatDate(value));
+      button.disabled = value < min;
+      setSelected(button, date === value);
+      button.addEventListener('click', () => {
+        calDays.querySelectorAll('[aria-pressed="true"]').forEach(selected => setSelected(selected, false));
+        date = value;
+        setSelected(button, true);
+        updateSelectedDate();
+      });
+      days.append(button);
+    }
+    calDays.replaceChildren(days);
+    calPrev.disabled = Date.UTC(year, monthIndex + 1, 1) <= min;
+    updateSelectedDate();
+  }
+
+  function changeMonth(offset) {
+    month.setUTCMonth(month.getUTCMonth() + offset);
+    renderCalendar();
+    if (calPrev.disabled && offset < 0) calNext.focus();
+  }
+  calPrev.addEventListener('click', () => changeMonth(-1));
+  calNext.addEventListener('click', () => changeMonth(1));
+
+  function validateDate() {
+    if (date >= today()) return true;
+    date = undefined;
+    month = new Date(today());
+    month.setUTCDate(1);
+    showStep(2);
+    byId('calSelected').textContent = tr('Please choose today or a future date.', '本日以降の日付をお選びください。');
+    return false;
+  }
+
   function getDetails() {
+    const japanese = lang() === 'jp';
+    const serviceName = japanese ? service.dataset.serviceJp : service.dataset.service;
+    const price = service.querySelector('.service-card-price').textContent;
+    const language = flow.querySelector('input[name="langpref"]:checked').value;
     return {
-      name:     nameInput.value.trim(),
-      email:    emailInput.value.trim(),
-      phone:    document.getElementById('b-phone').value.trim(),
-      people:   peopleInput.value.trim() || '1',
-      langpref: (document.querySelector('input[name="langpref"]:checked') || {}).value || 'English',
-      requests: document.getElementById('b-requests').value.trim(),
+      session: `${serviceName} · ${price}`,
+      date: formatDate(date),
+      dateIso: new Date(date).toISOString().slice(0, 10),
+      time: time ? `${japanese ? time.dataset.timeJp : time.dataset.time} (${time.dataset.range})` : timeInput.value.trim(),
+      location: location ? (japanese ? location.dataset.locJp : location.dataset.loc) : locationInput.value.trim(),
+      name: nameInput.value.trim(),
+      email: emailInput.value.trim(),
+      people: peopleInput.value,
+      language: language === '日本語' ? language : tr('English', '英語'),
+      notes: byId('b-requests').value.trim(),
     };
   }
 
-  function timeText(lang) {
-    if (state.time) return `${lang === 'en' ? state.time.name : state.time.nameJp} (${state.time.range})`;
-    if (ftTime.value.trim()) return ftTime.value.trim();
-    return TBD[lang];
-  }
-  function locationText(lang) {
-    if (state.location) return `${state.location.name} / ${state.location.nameJp}`;
-    if (ftLoc.value.trim()) return ftLoc.value.trim();
-    return TBD[lang];
-  }
-  function dateText(lang) {
-    return state.date ? formatDate(state.date, lang) : TBD[lang];
-  }
-
-  /* ============ STEP 6 — SUMMARY ============ */
   function buildSummary() {
-    const lang = getLang();
-    const d = getDetails();
-    const L = lang === 'en'
-      ? { service:'Session', date:'Date', time:'Time', location:'Location', name:'Name', email:'Email', people:'People', langpref:'Language', requests:'Requests' }
-      : { service:'セッション', date:'日程', time:'時間', location:'撮影場所', name:'お名前', email:'メール', people:'人数', langpref:'言語', requests:'ご要望' };
-
-    const serviceTxt = state.service ? `${lang === 'en' ? state.service.name : state.service.nameJp} · <strong>${state.service.price}</strong>` : '—';
-    const langTxt = d.langpref === '日本語' ? '日本語' : (lang === 'en' ? 'English' : '英語');
-
+    const details = getDetails();
     const rows = [
-      [L.service,  serviceTxt],
-      [L.date,     dateText(lang)],
-      [L.time,     timeText(lang)],
-      [L.location, locationText(lang)],
-      [L.name,     d.name || '—'],
-      [L.email,    d.email || '—'],
-      [L.people,   d.people],
-      [L.langpref, langTxt],
+      [tr('Session', '撮影内容'), details.session],
+      [tr('Preferred date (JST)', '希望日（日本時間）'), details.date],
+      [tr('Preferred time (JST)', '希望時間（日本時間）'), details.time],
+      [tr('Location', '撮影場所'), details.location],
+      [tr('Name', 'お名前'), details.name],
+      [tr('Email', 'メール'), details.email],
+      [tr('People', '人数'), details.people],
+      [tr('Reply language', '返信言語'), details.language],
     ];
-    if (d.requests) rows.push([L.requests, d.requests]);
+    if (details.notes) rows.push([tr('Notes', '備考'), details.notes]);
 
-    document.getElementById('summaryCard').innerHTML = rows.map(([k, v]) =>
-      `<div class="summary-row"><span class="summary-label">${k}</span><span class="summary-value">${v}</span></div>`
-    ).join('');
+    byId('summaryCard').replaceChildren(...rows.map(([label, value]) => {
+      const row = document.createElement('div');
+      row.className = 'summary-row';
+      const term = document.createElement('dt');
+      term.className = 'summary-label';
+      term.textContent = label;
+      const description = document.createElement('dd');
+      description.className = 'summary-value';
+      description.textContent = value;
+      row.append(term, description);
+      return row;
+    }));
   }
 
-  /* ============ SUBMISSION ============ */
-  const submitBtn   = document.getElementById('submitBooking');
-  const errorEl     = document.getElementById('bookingError');
-  const successText = document.getElementById('successText');
-
-  submitBtn.addEventListener('click', async () => {
-    const lang = getLang();
-    const d = getDetails();
-    errorEl.classList.remove('is-shown');
-    errorEl.textContent = '';
-
-    const payload = {
-      _subject: `New Booking Request — ${state.service ? state.service.name : ''} (${d.name})`,
-      'Session':          state.service ? `${state.service.name} — ${state.service.price}` : '',
-      'Date':             dateText('en'),
-      'Time':             state.time ? `${state.time.name} (${state.time.range})` : (ftTime.value.trim() || TBD.en),
-      'Location':         state.location ? `${state.location.name} / ${state.location.nameJp}` : (ftLoc.value.trim() || TBD.en),
-      'Name':             d.name,
-      'Email':            d.email,
-      'Phone':            d.phone || 'Not provided',
-      'People':           d.people,
-      'Language':         d.langpref === '日本語' ? 'Japanese' : 'English',
-      'Special Requests': d.requests || 'None',
-      email:              d.email, // Formspree reply-to
+  function updateSubmission() {
+    const sending = status === 'sending';
+    submit.disabled = sending || status === 'sent';
+    steps[5].querySelector('[data-back]').disabled = sending;
+    submit.textContent = sending ? tr('Sending…', '送信中…') : submit.dataset[lang()];
+    const messages = {
+      failed: tr('We couldn’t verify delivery. Check your email for a reply, retry, or contact me by email above.',
+                 '送信を確認できませんでした。返信メールをご確認のうえ、再送信するか、上のリンクからメールでご連絡ください。'),
+      limited: tr('The form is receiving too many requests. Please wait a minute or contact me by email above.',
+                  '送信が集中しています。1分ほど待ってから再送信するか、上のリンクからメールでご連絡ください。'),
     };
+    error.textContent = messages[status] || '';
+    error.classList.toggle('is-shown', Boolean(error.textContent));
+    if (receipt) {
+      successText.textContent = tr(
+        `Thanks, ${receipt.name}. I’ll reply to ${receipt.email} to discuss your preferred date, location and price before confirming the session.`,
+        `${receipt.name} 様、ご相談ありがとうございます。${receipt.email} 宛に、日程・撮影場所・料金についてご連絡します。その後、ご予約を確定します。`,
+      );
+    }
+  }
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = lang === 'en' ? 'Sending…' : '送信中…';
+  submit.addEventListener('click', async () => {
+    if (status === 'sending' || status === 'sent' || !validateDate()) return;
+    const details = getDetails();
+    status = 'sending';
+    updateSubmission();
 
     try {
-      const res = await fetch(FORM_ENDPOINT, {
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(20000),
+        body: JSON.stringify({
+          _subject: `Photography inquiry — ${service.dataset.service}`,
+          Session: details.session,
+          Date: `${details.dateIso} (JST)`,
+          Time: details.time,
+          Location: details.location,
+          Name: details.name,
+          email: details.email,
+          People: details.people,
+          Language: details.language,
+          'Special Requests': details.notes,
+        }),
       });
-      const json = await res.json().catch(() => ({}));
-
-      if (res.ok && json.ok !== false) {
-        showSuccess(d);
-      } else {
-        throw new Error('Submission failed');
+      if (response.status === 429) {
+        status = 'limited';
+        updateSubmission();
+        submit.focus();
+        return;
       }
+
+      const result = await response.json();
+      const accepted = result?.ok === true || typeof result?.next === 'string';
+      if (!response.ok || !accepted || result.ok === false || result.error || result.errors) {
+        throw new Error('Unconfirmed delivery');
+      }
+
+      receipt = details;
+      status = 'sent';
+      updateSubmission();
+      flow.hidden = true;
+      progress.hidden = true;
+      success.classList.add('is-active');
+      focusHeading(success.querySelector('h2'));
     } catch {
-      errorEl.textContent = lang === 'en'
-        ? 'Something went wrong. Please try again or email me directly.'
-        : 'エラーが発生しました。もう一度お試しいただくか、直接メールをお送りください。';
-      errorEl.classList.add('is-shown');
-      submitBtn.disabled = false;
-      submitBtn.textContent = lang === 'en' ? 'Send Booking Request →' : '予約リクエストを送信 →';
+      status = 'failed';
+      updateSubmission();
+      submit.focus();
     }
   });
 
-  function showSuccess(d) {
-    flow.style.display = 'none';
-    if (progressBox) progressBox.style.display = 'none';
-    successEl.classList.add('is-active');
-    successText.dataset.name = d.name;
-    successText.dataset.email = d.email;
-    updateSuccessText();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function updateSuccessText() {
-    if (!successText.dataset.name) return;
-    const lang = getLang();
-    const name = successText.dataset.name;
-    const email = successText.dataset.email;
-    successText.textContent = lang === 'en'
-      ? `Thank you ${name}! I'll reply to ${email} within 24 hours to confirm your session.`
-      : `${name} 様、ありがとうございます！${email} 宛に24時間以内にご連絡いたします。`;
-  }
-
-  /* ============ LANGUAGE RE-RENDER ============ */
-  function refreshDynamic() {
-    const n = state.step;
-    const lang = getLang();
-    progressLbl.textContent  = lang === 'en' ? `Step ${n} of ${TOTAL_STEPS}` : `ステップ ${n} / ${TOTAL_STEPS}`;
-    progressName.textContent = STEP_NAMES[lang][n - 1];
-    renderCalendar();
-    updateSelectedLabel();
-    if (n === 6) buildSummary();
-    if (successEl.classList.contains('is-active')) updateSuccessText();
-  }
-  ['langToggle', 'langFloat'].forEach(id => {
-    const b = document.getElementById(id);
-    if (b) b.addEventListener('click', () => setTimeout(refreshDynamic, 0));
+  document.addEventListener('site:language', () => {
+    updateProgress();
+    if (step === 2) renderCalendar();
+    if (step === 6 && !receipt) buildSummary();
+    updateSubmission();
   });
 
-  /* ============ INIT ============ */
-  renderCalendar();
-  showStep(1);
+  const preferredService = new URLSearchParams(window.location.search).get('service');
+  [...flow.querySelectorAll('[data-service-key]')].find(card => card.dataset.serviceKey === preferredService)?.click();
+  const preferredLanguage = flow.querySelector(`input[name="langpref"][value="${tr('English', '日本語')}"]`);
+  preferredLanguage.checked = true;
+  showStep(1, false);
+  byId('bookingFlow').hidden = false;
 })();

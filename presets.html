@@ -19,13 +19,15 @@
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/responsive.css" />
   <link rel="stylesheet" href="css/presets.css" />
+  <link rel="canonical" href="https://photography-site-bay-three.vercel.app/presets.html" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content" data-en="Skip to content" data-jp="本文へ移動">Skip to content</a>
 
   <!-- NAVBAR -->
   <nav class="navbar">
     <div class="container">
-      <a href="index.html" class="nav-logo">Prashant Captures</a>
+      <a href="/" class="nav-logo">Prashant Captures</a>
       <ul class="nav-links" id="navLinks">
         <li><a href="portfolio.html" data-en="Portfolio" data-jp="作品集">Portfolio</a></li>
         <li><a href="services.html" data-en="Services" data-jp="サービス・料金">Services</a></li>
@@ -44,6 +46,8 @@
       </div>
     </div>
   </nav>
+
+  <main id="main-content" tabindex="-1">
 
   <!-- CINEMATIC PAGE HERO -->
   <section class="presets-page-hero">
@@ -245,12 +249,13 @@
               <span class="preset-bundle-price">¥6,800</span>
               <span class="preset-bundle-saving" data-en="Save ¥2,200" data-jp="¥2,200お得">Save ¥2,200</span>
             </div>
-            <a class="preset-bundle-btn gumroad-button" href="#" data-gumroad-slug="bundle" data-gumroad-permalink="REPLACE_WITH_GUMROAD_LINK_BUNDLE" data-gumroad-overlay-checkout="true" data-en="Buy Bundle — ¥6,800" data-jp="バンドル購入 — ¥6,800">Buy Bundle — ¥6,800</a>
+            <span class="preset-sale-status" data-en="Purchases coming soon" data-jp="販売準備中">Purchases coming soon</span>
           </div>
         </div>
       </div>
 
       <div class="presets-note">
+        <p data-en="Browse the previews and compare the edits. Purchases are coming soon." data-jp="編集前と編集後の作例をご覧いただけます。現在、販売準備中です。">Browse the previews and compare the edits. Purchases are coming soon.</p>
         <p data-en="All presets work with Lightroom. Instructions and install guide included with every purchase." data-jp="すべてのプリセットはLightroomに対応しています。購入時にインストールガイドが付属します。">All presets work with Lightroom. Instructions and install guide included with every purchase.</p>
       </div>
 
@@ -258,10 +263,10 @@
   </section>
 
   <!-- ============ REUSABLE PRESET MODAL ============ -->
-  <div class="preset-modal" id="presetModal" aria-hidden="true">
+  <div class="preset-modal" id="presetModal" hidden>
     <div class="preset-modal-backdrop" data-modal-close></div>
     <div class="preset-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
-      <button type="button" class="preset-modal-close" data-modal-close aria-label="Close" data-en-label="Close" data-jp-label="閉じる">
+      <button type="button" class="preset-modal-close" data-modal-close aria-label="Close" data-label-en="Close" data-label-jp="閉じる">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
       <div class="preset-modal-scroll">
@@ -279,7 +284,7 @@
           <img class="cmp-after" alt="After — edited with preset" />
           <span class="cmp-label cmp-label-after" data-en="After" data-jp="編集後">After</span>
           <span class="cmp-label cmp-label-before" data-en="Before" data-jp="編集前">Before</span>
-          <button type="button" class="cmp-handle" role="slider" tabindex="0" aria-label="Drag to compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <button type="button" class="cmp-handle" role="slider" tabindex="0" aria-label="Compare before and after" data-label-en="Compare before and after" data-label-jp="編集前と編集後を比較" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 15 12 9 6" transform="translate(6,0)"/></svg>
           </button>
         </div>
@@ -302,13 +307,15 @@
         <!-- Buy -->
         <div class="preset-modal-buy">
           <span class="preset-price preset-modal-buyprice" id="pmBuyPrice">¥1,500</span>
-          <a class="preset-buy-btn gumroad-button" id="pmBuy" href="#" data-gumroad-overlay-checkout="true" data-en="Buy on Gumroad — ¥1,500" data-jp="Gumroadで購入 — ¥1,500">Buy on Gumroad — ¥1,500</a>
+          <span class="preset-sale-status" data-en="Purchases coming soon" data-jp="販売準備中">Purchases coming soon</span>
         </div>
       </div>
     </div>
   </div>
 
   <!-- FOOTER -->
+  </main>
+
   <footer>
     <div class="container">
       <div class="footer-grid">
@@ -347,11 +354,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/animation.js"></script>
 
   <!-- ============ PRESETS: DATA + MODAL + COMPARE SLIDERS ============ -->
   <script>
@@ -359,7 +362,6 @@
     'use strict';
 
     // Each preset's full data. Bilingual fields are {en, jp}.
-    // gumroad: replace the placeholder permalink once the products exist.
     var PRESETS = [
       {
         slug: 'stage-noir',
@@ -381,8 +383,7 @@
           { before: 'before-1.jpg', after: 'after-1.jpg' },
           { before: 'before-2.jpg', after: 'after-2.jpg' },
           { before: 'before-3.jpg', after: 'after-3.jpg' }
-        ],
-        gumroad: 'REPLACE_WITH_GUMROAD_LINK_stage-noir'
+        ]
       },
       {
         slug: 'airy-bloom',
@@ -404,8 +405,7 @@
           { before: 'before-1.jpg', after: 'after-1.jpg' },
           { before: 'before-2.jpg', after: 'after-2.jpg' },
           { before: 'before-3.jpg', after: 'after-3.jpg' }
-        ],
-        gumroad: 'REPLACE_WITH_GUMROAD_LINK_airy-bloom'
+        ]
       },
       {
         slug: 'azure-coast',
@@ -427,8 +427,7 @@
           { before: 'before-1.jpg', after: 'after-1.jpg' },
           { before: 'before-2.jpg', after: 'after-2.jpg' },
           { before: 'before-3.jpg', after: 'after-3.jpg' }
-        ],
-        gumroad: 'REPLACE_WITH_GUMROAD_LINK_azure-coast'
+        ]
       },
       {
         slug: 'dusk-ember',
@@ -449,8 +448,7 @@
         pairs: [
           { before: 'before-1.jpg', after: 'after-1.jpg' },
           { before: 'before-2.jpg', after: 'after-2.jpg' }
-        ],
-        gumroad: 'REPLACE_WITH_GUMROAD_LINK_dusk-ember'
+        ]
       },
       {
         slug: 'momiji-trail',
@@ -472,8 +470,7 @@
           { before: 'before-1.jpg', after: 'after-1.jpg' },
           { before: 'before-2.jpg', after: 'after-2.jpg' },
           { before: 'before-3.jpg', after: 'after-3.jpg' }
-        ],
-        gumroad: 'REPLACE_WITH_GUMROAD_LINK_momiji-trail'
+        ]
       },
       {
         slug: 'neon-pulse',
@@ -495,12 +492,11 @@
           { before: 'before-1.jpg', after: 'after-1.jpg' },
           { before: 'before-2.jpg', after: 'after-2.jpg' },
           { before: 'before-3.jpg', after: 'after-3.jpg' }
-        ],
-        gumroad: 'REPLACE_WITH_GUMROAD_LINK_neon-pulse'
+        ]
       }
     ];
 
-    function lang() { return localStorage.getItem('lang') || 'en'; }
+    function lang() { return document.documentElement.lang === 'ja' ? 'jp' : 'en'; }
 
     // Set both data-en/data-jp AND the visible text so the site's
     // language toggle keeps working while the modal is open.
@@ -551,13 +547,14 @@
         if (e.key === 'End')        { apply(100); e.preventDefault(); }
       });
 
-      apply(50);
+      return function () { apply(50); };
     }
 
     function fillSlider(cmp, base, pair) {
       cmp.querySelector('.cmp-before').src = base + pair.before;
       cmp.querySelector('.cmp-after').src  = base + pair.after;
-      initCompareSlider(cmp);
+      if (!cmp.resetComparison) cmp.resetComparison = initCompareSlider(cmp);
+      cmp.resetComparison();
     }
 
     function buildSmallSlider(base, pair) {
@@ -568,11 +565,13 @@
         '<img class="cmp-after" alt="After — edited with preset" />' +
         '<span class="cmp-label cmp-label-after" data-en="After" data-jp="編集後">After</span>' +
         '<span class="cmp-label cmp-label-before" data-en="Before" data-jp="編集前">Before</span>' +
-        '<button type="button" class="cmp-handle" role="slider" tabindex="0" aria-label="Drag to compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">' +
+        '<button type="button" class="cmp-handle" role="slider" tabindex="0" aria-label="Compare before and after" data-label-en="Compare before and after" data-label-jp="編集前と編集後を比較" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">' +
         '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 15 12 9 6" transform="translate(6,0)"/></svg>' +
         '</button>';
       // localise the labels to current language
       wrap.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.dataset[lang()]; });
+      var handle = wrap.querySelector('.cmp-handle');
+      handle.setAttribute('aria-label', lang() === 'jp' ? handle.dataset.labelJp : handle.dataset.labelEn);
       fillSlider(wrap, base, pair);
       return wrap;
     }
@@ -584,7 +583,6 @@
     var mainSlider = document.getElementById('pmMainSlider');
     var duo      = document.getElementById('pmDuo');
     var specsUl  = document.getElementById('pmSpecs');
-    var buyBtn   = document.getElementById('pmBuy');
     var lastFocus = null;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -594,19 +592,6 @@
       document.getElementById('pmPrice').textContent    = p.price;
       document.getElementById('pmBuyPrice').textContent = p.price;
       setBilingual(document.getElementById('pmStory'), p.story);
-
-      // Buy button — bilingual label carries the price. Keep the href inert
-      // ("#") until real Gumroad links exist so it never resolves to a broken
-      // same-domain URL; the placeholder permalink lives in a data attribute
-      // for later swap-in (see REPLACE_WITH_GUMROAD_LINK_* in the PRESETS data).
-      var buyLabel = {
-        en: 'Buy on Gumroad — ' + p.price,
-        jp: 'Gumroadで購入 — ' + p.price
-      };
-      setBilingual(buyBtn, buyLabel);
-      buyBtn.setAttribute('href', '#');
-      buyBtn.setAttribute('data-gumroad-slug', p.slug);
-      buyBtn.setAttribute('data-gumroad-permalink', p.gumroad);
 
       // Specs list
       specsUl.innerHTML = '';
@@ -639,12 +624,12 @@
       lastFocus = trigger || document.activeElement;
       populate(p);
 
+      modal.hidden = false;
       modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
-      if (window.lenis) window.lenis.stop();
 
       if (!reduce && window.gsap) {
+        gsap.killTweensOf([backdrop, dialog]);
         gsap.set(backdrop, { opacity: 0 });
         gsap.set(dialog, { opacity: 0, scale: 0.94, y: 12 });
         gsap.to(backdrop, { opacity: 1, duration: 0.3, ease: 'power2.out' });
@@ -658,29 +643,11 @@
       dialog.querySelector('.preset-modal-scroll').scrollTop = 0;
     }
 
-    // Single source of truth for releasing the page scroll lock.
-    function releaseScroll() {
-      document.body.style.overflow = '';
-      if (window.lenis) window.lenis.start();
-    }
-
     function closeModal() {
-      // Release the scroll lock SYNCHRONOUSLY on every close path so no
-      // animation callback can be missed and leave the page unscrollable.
-      releaseScroll();
-      modal.setAttribute('aria-hidden', 'true');
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
-
-      // The visual fade is cosmetic only — the lock is already cleared above.
-      if (!reduce && window.gsap) {
-        gsap.to(dialog, { opacity: 0, scale: 0.96, y: 8, duration: 0.2, ease: 'power2.in' });
-        gsap.to(backdrop, {
-          opacity: 0, duration: 0.2, ease: 'power2.in',
-          onComplete: function () { modal.classList.remove('is-open'); }
-        });
-      } else {
-        modal.classList.remove('is-open');
-      }
+      modal.classList.remove('is-open');
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      lastFocus?.focus();
     }
 
     // Open triggers
@@ -710,8 +677,6 @@
   }());
   </script>
 
-  <!-- Gumroad overlay checkout -->
-  <script src="https://gumroad.com/js/gumroad.js"></script>
 
 </body>
 </html>

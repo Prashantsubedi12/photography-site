@@ -1,96 +1,61 @@
-/* ============================================
-   GALLERY PAGE — LIGHTBOX
-   Used by: portfolio/portraits.html, events.html, friends.html
-   ============================================ */
+/* Responsive photo viewer shared by the three photography galleries. */
+(() => {
+  const dialog = document.getElementById('lightbox');
+  if (!dialog?.showModal) return;
 
-(function () {
-  const lightbox         = document.getElementById('lightbox');
-  const lightboxBackdrop = document.getElementById('lightboxBackdrop');
-  const lightboxImg      = document.getElementById('lightboxImg');
-
-  const lightboxCounter  = document.getElementById('lightboxCounter');
-  const lightboxClose    = document.getElementById('lightboxClose');
-  const lightboxPrev     = document.getElementById('lightboxPrev');
-  const lightboxNext     = document.getElementById('lightboxNext');
-
-  if (!lightbox) return;
-
+  const image = document.getElementById('lightboxImg');
+  const counter = document.getElementById('lightboxCounter');
   const items = [...document.querySelectorAll('.masonry-item')];
-  let currentIndex = 0;
+  let current = 0;
+  let trigger;
+  let touchStart;
 
-  function updateLightbox(index, animate) {
-    const item = items[index];
-    const img  = item.querySelector('img');
-
-    if (animate) {
-      lightboxImg.classList.add('fading');
-      setTimeout(() => {
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightboxImg.classList.remove('fading');
-      }, 150);
-    } else {
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt;
-    }
-
-
-    if (lightboxCounter) lightboxCounter.textContent = `${index + 1} / ${items.length}`;
-    currentIndex = index;
+  function show(index) {
+    current = (index + items.length) % items.length;
+    const thumbnail = items[current].querySelector('img');
+    const ratio = Number(thumbnail.getAttribute('width')) / Number(thumbnail.getAttribute('height'));
+    image.sizes = `min(92vw, ${85 * ratio}vh)`;
+    image.srcset = thumbnail.srcset;
+    image.src = items[current].href;
+    image.alt = thumbnail.alt;
+    counter.textContent = `${current + 1} / ${items.length}`;
   }
 
-  function openLightbox(index) {
-    updateLightbox(index, false);
-    lightbox.classList.add('open');
-    lightboxBackdrop.classList.add('open');
-    lightbox.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    if (window.lenis) window.lenis.stop();
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove('open');
-    lightboxBackdrop.classList.remove('open');
-    lightbox.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (window.lenis) window.lenis.start();
-  }
-
-  function showNext() {
-    updateLightbox((currentIndex + 1) % items.length, true);
-  }
-
-  function showPrev() {
-    updateLightbox((currentIndex - 1 + items.length) % items.length, true);
-  }
-
-  // Open on click
-  items.forEach((item, i) => {
-    item.addEventListener('click', () => openLightbox(i));
+  items.forEach((item, index) => {
+    item.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      trigger = item;
+      dialog.showModal();
+      document.body.classList.add('lightbox-open');
+      show(index);
+    });
   });
 
-  // Controls
-  lightboxClose.addEventListener('click', closeLightbox);
-  lightboxBackdrop.addEventListener('click', closeLightbox);
-  lightboxNext.addEventListener('click', showNext);
-  lightboxPrev.addEventListener('click', showPrev);
-
-  // Keyboard
-  document.addEventListener('keydown', (e) => {
-    if (!lightbox.classList.contains('open')) return;
-    if (e.key === 'Escape')     closeLightbox();
-    if (e.key === 'ArrowRight') showNext();
-    if (e.key === 'ArrowLeft')  showPrev();
+  dialog.addEventListener('close', () => {
+    document.body.classList.remove('lightbox-open');
+    trigger?.focus({ preventScroll: true });
   });
 
-  // Touch swipe
-  let touchStartX = 0;
-  lightbox.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
-  }, { passive: true });
-  lightbox.addEventListener('touchend', (e) => {
-    const diff = touchStartX - e.changedTouches[0].screenX;
-    if (Math.abs(diff) > 50) diff > 0 ? showNext() : showPrev();
-  }, { passive: true });
+  document.getElementById('lightboxClose').addEventListener('click', () => dialog.close());
+  document.getElementById('lightboxPrev').addEventListener('click', () => show(current - 1));
+  document.getElementById('lightboxNext').addEventListener('click', () => show(current + 1));
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(current + (event.key === 'ArrowRight' ? 1 : -1));
+  });
 
-}());
+  image.addEventListener('touchstart', event => { touchStart = event.changedTouches[0]; }, { passive: true });
+  image.addEventListener('touchend', event => {
+    if (!touchStart) return;
+    const touch = event.changedTouches[0];
+    const x = touch.clientX - touchStart.clientX;
+    const y = touch.clientY - touchStart.clientY;
+    if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y)) show(current + (x < 0 ? 1 : -1));
+    touchStart = undefined;
+  }, { passive: true });
+})();
