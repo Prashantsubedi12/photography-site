@@ -94,24 +94,53 @@ langButtons.forEach(button => button.addEventListener('click', () => {
   if (!hero) return;
   const slides = [...hero.querySelectorAll('.hero-slide')];
   const dots = [...hero.querySelectorAll('.hero-dot')];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const INTERVAL = 6000;
   let current = 0;
+  let timer;
 
-  function select(index) {
-    current = (index + slides.length) % slides.length;
+  function reveal(index) {
+    const img = slides[(index + slides.length) % slides.length].querySelector('img');
+    img.hidden = false;
+  }
+
+  // Photos move right to left: the next one slides in from the right edge.
+  function select(index, direction = 1) {
+    const next = (index + slides.length) % slides.length;
+    if (next !== current) {
+      hero.classList.toggle('slide-back', direction < 0);
+      slides.forEach(slide => slide.classList.remove('leaving'));
+      void hero.offsetWidth;
+      slides[current].classList.add('leaving');
+    }
+    current = next;
     slides.forEach((slide, i) => {
       slide.classList.toggle('active', i === current);
       slide.setAttribute('aria-hidden', String(i !== current));
-      if (i === current) slide.querySelector('img').hidden = false;
       dots[i].classList.toggle('active', i === current);
       dots[i].setAttribute('aria-pressed', String(i === current));
     });
+    reveal(current);
+    reveal(current + 1);
   }
 
-  dots.forEach((dot, index) => dot.addEventListener('click', () => select(index)));
+  function go(index, direction) {
+    select(index, direction);
+    restart();
+  }
+
+  function restart() {
+    clearInterval(timer);
+    if (reduceMotion || document.hidden) return;
+    timer = setInterval(() => select(current + 1, 1), INTERVAL);
+  }
+
+  dots.forEach((dot, index) => dot.addEventListener('click', () => go(index, index < current ? -1 : 1)));
   hero.querySelector('.hero-dots').addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    select(current + (event.key === 'ArrowRight' ? 1 : -1));
+    const direction = event.key === 'ArrowRight' ? 1 : -1;
+    go(current + direction, direction);
     dots[current].focus();
   });
 
@@ -122,8 +151,14 @@ langButtons.forEach(button => button.addEventListener('click', () => {
     const touch = event.changedTouches[0];
     const x = touch.clientX - start.clientX;
     const y = touch.clientY - start.clientY;
-    if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y)) select(current + (x < 0 ? 1 : -1));
+    if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y)) {
+      const direction = x < 0 ? 1 : -1;
+      go(current + direction, direction);
+    }
     start = undefined;
   }, { passive: true });
+
+  document.addEventListener('visibilitychange', restart);
   select(0);
+  restart();
 })();

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Landscape and travel photography by Prashant Captures — Minoh Falls and places around Osaka." />
+  <meta property="og:title" content="Landscapes | Prashant Captures" />
+  <meta property="og:description" content="Minoh Falls and places around Osaka." />
+  <meta property="og:url" content="https://photography-site-bay-three.vercel.app/portfolio/landscapes.html" />
+  <meta property="og:image" content="https://photography-site-bay-three.vercel.app/images/minoh/DSC08527-1200.jpg" />
+  <meta property="og:type" content="website" />
+  <title>Landscapes | Prashant Captures</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/gallery.css" />
+  <link rel="canonical" href="https://photography-site-bay-three.vercel.app/portfolio/landscapes.html" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-en="Skip to content" data-jp="本文へ移動">Skip to content</a>
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="nav-logo">Prashant Captures</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../portfolio.html" class="active" data-en="Portfolio" data-jp="作品集">Portfolio</a></li>
+        <li><a href="../services.html" data-en="Services" data-jp="サービス・料金">Services</a></li>
+        <li><a href="../presets.html" data-en="Presets" data-jp="プリセット">Presets</a></li>
+        <li><a href="../about.html" data-en="About" data-jp="プロフィール">About</a></li>
+        <li><a href="../blog.html" data-en="Blog" data-jp="ブログ">Blog</a></li>
+        <li><a href="../contact.html" data-en="Contact" data-jp="お問い合わせ">Contact</a></li>
+        <li><a href="/it-portfolio/" class="nav-dev-link" data-en="Dev Portfolio" data-jp="開発ポートフォリオ">💻 Dev Portfolio</a></li>
+        <li><button class="lang-toggle" id="langToggle">日本語</button></li>
+      </ul>
+      <div class="mobile-nav-right">
+        <button class="lang-toggle-mobile" id="langFloat">日本語</button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" tabindex="-1">
+
+  <section class="page-hero">
+    <div class="container">
+      <a href="../portfolio.html" class="gallery-back">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span data-en="Back to Portfolio" data-jp="作品集に戻る">Back to Portfolio</span>
+      </a>
+      <h1 data-en="Landscapes" data-jp="風景">Landscapes</h1>
+      <p data-en="Places around Osaka — waterfalls, bridges and the colours of each season." data-jp="大阪近郊の風景。滝や橋、季節の色。">Places around Osaka — waterfalls, bridges and the colours of each season.</p>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <div class="container">
+      <div class="masonry-grid" id="masonryGrid">
+        <a class="masonry-item" href="../images/minoh/DSC08527.jpg" aria-haspopup="dialog"><img src="../images/minoh/DSC08527.jpg" srcset="../images/minoh/DSC08527-800.jpg 800w, ../images/minoh/DSC08527-1200.jpg 1200w, ../images/minoh/DSC08527.jpg 2048w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" width="2048" height="1365" decoding="async" alt="Minoh Falls and the red bridge in warm autumn tones" loading="eager" /></a>
+        <a class="masonry-item" href="../images/minoh/DSC08492.jpg" aria-haspopup="dialog"><img src="../images/minoh/DSC08492.jpg" srcset="../images/minoh/DSC08492-800.jpg 532w, ../images/minoh/DSC08492-1200.jpg 798w, ../images/minoh/DSC08492.jpg 1362w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" width="1362" height="2048" decoding="async" alt="Minoh Falls through orange foliage, a visitor watching from the red railing" loading="lazy" /></a>
+        <a class="masonry-item" href="../images/minoh/DSC08525.jpg" aria-haspopup="dialog"><img src="../images/minoh/DSC08525.jpg" srcset="../images/minoh/DSC08525-800.jpg 800w, ../images/minoh/DSC08525-1200.jpg 1200w, ../images/minoh/DSC08525.jpg 2048w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" width="2048" height="1365" decoding="async" alt="The red bridge on the Minoh Falls trail in summer green" loading="lazy" /></a>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer" data-label-en="Photo viewer" data-label-jp="写真ビューア">
+    <button class="lightbox-close" id="lightboxClose" autofocus aria-label="Close photo viewer" data-label-en="Close photo viewer" data-label-jp="写真ビューアを閉じる">&#10005;</button>
+    <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous photo" data-label-en="Previous photo" data-label-jp="前の写真">&#8592;</button>
+    <button class="lightbox-next" id="lightboxNext" aria-label="Next photo" data-label-en="Next photo" data-label-jp="次の写真">&#8594;</button>
+    <div class="lightbox-img-wrap"><img alt="" id="lightboxImg" /></div>
+
+    <span class="lightbox-counter" id="lightboxCounter" aria-live="polite"></span>
+  </dialog>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="nav-logo">Prashant Captures</span>
+          <p data-en="Portrait photographer based in Osaka, Japan." data-jp="大阪を拠点とするポートレート写真家。">Portrait photographer based in Osaka, Japan.</p>
+          <div class="footer-social">
+            <a href="https://instagram.com/prashantsub12" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://tiktok.com/@prashantsub12" target="_blank" rel="noopener noreferrer">TikTok</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-heading" data-en="Pages" data-jp="ページ">Pages</h4>
+          <div class="footer-links">
+            <a href="../portfolio.html" data-en="Portfolio" data-jp="作品集">Portfolio</a>
+            <a href="../services.html" data-en="Services" data-jp="サービス・料金">Services</a>
+            <a href="../about.html" data-en="About" data-jp="プロフィール">About</a>
+            <a href="../blog.html" data-en="Blog" data-jp="ブログ">Blog</a>
+            <a href="../presets.html" data-en="Presets" data-jp="プリセット">Presets</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-heading" data-en="Contact" data-jp="お問い合わせ">Contact</h4>
+          <div class="footer-links">
+            <a href="../contact.html" data-en="Send a Message" data-jp="メッセージを送る">Send a Message</a>
+            <a href="mailto:prashant.captures.photo@gmail.com">prashant.captures.photo@gmail.com</a>
+            <a>Osaka, Japan</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Prashant Captures. All rights reserved.</p>
+        <p data-en="Made with ❤️ in Osaka" data-jp="大阪で❤️を込めて制作">Made with ❤️ in Osaka</p>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/gallery.js"></script>
+</body>
+</html>
