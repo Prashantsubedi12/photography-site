@@ -1031,6 +1031,10 @@ body.menu-open {
   font-size: 0.9rem;
 }
 
+.season-photos {
+  position: relative;
+}
+
 .season-portrait img {
   width: 100%;
   aspect-ratio: 4 / 5;
@@ -1040,8 +1044,24 @@ body.menu-open {
   border-radius: var(--radius-sm);
 }
 
+.season-portrait .season-photo-main {
+  object-position: center 35%;
+}
+
+.season-portrait .season-photo-inset {
+  position: absolute;
+  left: -1.5rem;
+  bottom: -1.25rem;
+  width: 38%;
+  max-height: none;
+  object-position: center;
+  border: 5px solid var(--color-bg-white);
+  box-shadow: 0 10px 28px rgba(62, 39, 35, 0.22);
+}
+
 .season-portrait figcaption {
-  padding-top: 0.55rem;
+  padding-top: 1.85rem;
+  padding-left: calc(38% - 0.5rem);
   color: var(--color-text-muted);
   font-size: 0.84rem;
 }
@@ -1108,6 +1128,15 @@ body.menu-open {
 
   .season-portrait img {
     max-height: 400px;
+  }
+
+  .season-portrait .season-photo-inset {
+    left: 0.75rem;
+    width: 32%;
+  }
+
+  .season-portrait figcaption {
+    padding-left: calc(32% + 1.25rem);
   }
 }
 
