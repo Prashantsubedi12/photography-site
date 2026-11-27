@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Prashant Subedi — Web Developer & IT Student based in Osaka, Japan. Building websites for restaurants, artists, and businesses.">
+  <meta name="description" content="Prashant Subedi — full-stack web developer and IT student in Osaka, Japan. Next.js, TypeScript, PostgreSQL and Python. Bilingual EN / JP.">
   <meta property="og:title" content="Prashant Subedi | Web Developer — Osaka, Japan">
-  <meta property="og:description" content="IT student and web developer in Osaka. Bilingual EN/JP. Building clean, modern websites.">
+  <meta property="og:description" content="Full-stack web developer in Osaka. Builds live sites and web apps — including a restaurant's website and admin system. Bilingual EN / JP.">
   <meta property="og:url" content="https://photography-site-bay-three.vercel.app/it-portfolio/">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://photography-site-bay-three.vercel.app/it-portfolio/images/showcase/mega-desktop.jpg">
+  <link rel="canonical" href="https://photography-site-bay-three.vercel.app/it-portfolio/">
   <title>Prashant Subedi | Web Developer — Osaka, Japan</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,7 +50,7 @@
 
       <!-- LEFT: Text content -->
       <div class="hero-text">
-        <p class="hero-eyebrow" data-en="Hello, I'm" data-jp="はじめまして">Hello, I'm</p>
+        <p class="hero-eyebrow" data-en="Hello, I&#x27;m" data-jp="はじめまして">Hello, I'm</p>
 
         <div class="hero-name">
           <span class="hero-name-line1">PRASHANT</span>
@@ -57,17 +59,21 @@
 
         <div class="hero-role">
           <span class="hero-dash">—</span>
-          <span id="typedText" class="hero-typed">Web Developer</span>
+          <span id="typedText" class="hero-typed">Full-stack Web Developer</span>
         </div>
 
-        <p class="hero-tagline" data-en="I build websites and capture moments." data-jp="ウェブサイトを作り、瞬間を切り取る。">
-          I build websites and capture moments.
-        </p>
+        <p class="hero-tagline" data-en="I design and build websites and web apps that people actually use — including the live website and admin system of a restaurant in Osaka." data-jp="実際に使われるウェブサイトとウェブアプリを、設計から開発まで手がけています。大阪のレストランの公式サイトと管理システムも制作・運用中です。">I design and build websites and web apps that people actually use — including the live website and admin system of a restaurant in Osaka.</p>
 
         <div class="hero-ctas">
-          <a href="#projects" class="btn-hero-primary" data-en="See My Projects ↓" data-jp="プロジェクトを見る ↓">See My Projects ↓</a>
-          <a href="../index.html" class="btn-hero-secondary" data-en="📷 View Photography →" data-jp="📷 写真ポートフォリオ →">📷 View Photography →</a>
+          <a class="btn-hero-primary" href="#projects" data-en="See My Projects ↓" data-jp="プロジェクトを見る ↓">See My Projects ↓</a>
+          <a class="btn-hero-secondary" href="../index.html" data-en="📷 View Photography →" data-jp="📷 写真ポートフォリオ →">📷 View Photography →</a>
         </div>
+
+        <ul class="hero-proof">
+          <li><strong>10+</strong><span data-en="projects live" data-jp="公開中の作品">projects live</span></li>
+          <li><strong>1</strong><span data-en="business runs on my code" data-jp="店舗が自作システムで稼働">business runs on my code</span></li>
+          <li><strong>EN / JP</strong><span data-en="bilingual by default" data-jp="すべて日英対応">bilingual by default</span></li>
+        </ul>
 
         <div class="hero-social">
           <a href="https://github.com/Prashantsubedi12" target="_blank" rel="noopener">GITHUB</a>
@@ -76,31 +82,76 @@
         </div>
       </div>
 
-      <!-- RIGHT: Slideshow -->
-      <div class="hero-photo">
-        <div class="hero-photo-inner">
-          <div class="hero-slideshow">
-            <div class="slide active">
-              <img src="images/slideshow/photo-1.jpg" srcset="images/slideshow/photo-1-800.jpg 800w, images/slideshow/photo-1-1200.jpg 1200w, images/slideshow/photo-1.jpg 1365w" sizes="100vw" width="1365" height="2048" decoding="async" alt="Prashant — photography" loading="eager" />
+      <!-- RIGHT: Live project showcase -->
+      <div class="hero-stage" aria-roledescription="carousel" aria-label="Featured projects" data-label-en="Featured projects" data-label-jp="注目のプロジェクト">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <div class="stage-slides">
+          <figure class="stage-slide is-active" id="stage-slide-0" role="tabpanel" aria-label="1 / 4">
+            <div class="stage-devices">
+              <div class="device-browser">
+                <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-url">indiannepalirestaurant.com</span></div>
+                <img src="images/showcase/mega-desktop.jpg" srcset="images/showcase/mega-desktop-800.jpg 800w, images/showcase/mega-desktop.jpg 1440w" sizes="(max-width: 900px) 90vw, 46vw" width="1440" height="900" alt="MEGA restaurant website — desktop view" loading="eager" decoding="async" fetchpriority="high">
+              </div>
+              <div class="device-phone"><img src="images/showcase/mega-phone.jpg" width="600" height="1298" alt="MEGA restaurant website — phone view" loading="eager" decoding="async"></div>
             </div>
-            <div class="slide">
-              <img src="images/slideshow/photo-2.jpg" srcset="images/slideshow/photo-2-800.jpg 800w, images/slideshow/photo-2-1200.jpg 1200w, images/slideshow/photo-2.jpg 1365w" sizes="100vw" width="1365" height="2048" decoding="async" alt="Prashant — photography" loading="lazy" />
+            <figcaption class="stage-caption">
+              <span class="stage-count">01 / 04</span>
+              <strong class="stage-title" data-en="MEGA — restaurant website &amp;amp; admin system" data-jp="MEGA — レストラン公式サイト＋管理システム">MEGA — restaurant website &amp; admin system</strong>
+              <span class="stage-sub" data-en="Live for a real restaurant in Higashi-Osaka" data-jp="東大阪の実店舗で稼働中">Live for a real restaurant in Higashi-Osaka</span>
+              <span class="stage-stack">Next.js · TypeScript · PostgreSQL</span>
+              <a class="stage-link" href="https://indiannepalirestaurant.com/" target="_blank" rel="noopener"><span data-en="Visit live site" data-jp="公開サイトを見る">Visit live site</span> <span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
+          <figure class="stage-slide" id="stage-slide-1" role="tabpanel" aria-label="2 / 4" aria-hidden="true">
+            <div class="stage-devices">
+              <div class="device-browser">
+                <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-url">n1-daily.vercel.app</span></div>
+                <img src="images/showcase/n1-desktop.jpg" srcset="images/showcase/n1-desktop-800.jpg 800w, images/showcase/n1-desktop.jpg 1440w" sizes="(max-width: 900px) 90vw, 46vw" width="1440" height="900" alt="N1 Daily study app — desktop view" loading="lazy" decoding="async">
+              </div>
+              <div class="device-phone"><img src="images/showcase/n1-phone.jpg" width="600" height="1298" alt="N1 Daily study app — phone view" loading="lazy" decoding="async"></div>
             </div>
-            <div class="slide">
-              <img src="images/slideshow/photo-3.jpg" srcset="images/slideshow/photo-3-800.jpg 800w, images/slideshow/photo-3-1200.jpg 1200w, images/slideshow/photo-3.jpg 1365w" sizes="100vw" width="1365" height="2048" decoding="async" alt="Prashant — photography" loading="lazy" />
+            <figcaption class="stage-caption">
+              <span class="stage-count">02 / 04</span>
+              <strong class="stage-title" data-en="N1 Daily — adaptive JLPT study app" data-jp="N1 Daily — JLPT学習アプリ">N1 Daily — adaptive JLPT study app</strong>
+              <span class="stage-sub" data-en="New questions generated every night from my answers" data-jp="解答データから毎晩新しい問題を自動生成">New questions generated every night from my answers</span>
+              <span class="stage-stack">PWA · JavaScript · Node.js</span>
+              <a class="stage-link" href="https://n1-daily.vercel.app/" target="_blank" rel="noopener"><span data-en="Visit live site" data-jp="公開サイトを見る">Visit live site</span> <span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
+          <figure class="stage-slide" id="stage-slide-2" role="tabpanel" aria-label="3 / 4" aria-hidden="true">
+            <div class="stage-devices">
+              <div class="device-browser">
+                <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-url">cit-world-project.vercel.app</span></div>
+                <img src="images/showcase/cit-desktop.jpg" srcset="images/showcase/cit-desktop-800.jpg 800w, images/showcase/cit-desktop.jpg 1440w" sizes="(max-width: 900px) 90vw, 46vw" width="1440" height="900" alt="CIT World project site — desktop view" loading="lazy" decoding="async">
+              </div>
+              <div class="device-phone"><img src="images/showcase/cit-phone.jpg" width="600" height="1298" alt="CIT World project site — phone view" loading="lazy" decoding="async"></div>
             </div>
-            <div class="slide">
-              <img src="images/slideshow/photo-4.jpg" srcset="images/slideshow/photo-4-800.jpg 800w, images/slideshow/photo-4-1200.jpg 1200w, images/slideshow/photo-4.jpg 1513w" sizes="100vw" width="1513" height="2048" decoding="async" alt="Prashant — photography" loading="lazy" />
+            <figcaption class="stage-caption">
+              <span class="stage-count">03 / 04</span>
+              <strong class="stage-title" data-en="CIT World — campus archive project" data-jp="CIT World — キャンパス保存プロジェクト">CIT World — campus archive project</strong>
+              <span class="stage-sub" data-en="Bilingual site for a 3D / AR campus archive" data-jp="3D・ARでキャンパスを残すプロジェクトのサイト">Bilingual site for a 3D / AR campus archive</span>
+              <span class="stage-stack">HTML · CSS · JavaScript</span>
+              <a class="stage-link" href="https://cit-world-project.vercel.app/" target="_blank" rel="noopener"><span data-en="Visit live site" data-jp="公開サイトを見る">Visit live site</span> <span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
+          <figure class="stage-slide" id="stage-slide-3" role="tabpanel" aria-label="4 / 4" aria-hidden="true">
+            <div class="stage-devices">
+              <div class="device-browser">
+                <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-url">photography-site-bay-three.vercel.app</span></div>
+                <img src="images/showcase/photo-desktop.jpg" srcset="images/showcase/photo-desktop-800.jpg 800w, images/showcase/photo-desktop.jpg 1440w" sizes="(max-width: 900px) 90vw, 46vw" width="1440" height="900" alt="Prashant Captures photography site — desktop view" loading="lazy" decoding="async">
+              </div>
+              <div class="device-phone"><img src="images/showcase/photo-phone.jpg" width="600" height="1298" alt="Prashant Captures photography site — phone view" loading="lazy" decoding="async"></div>
             </div>
-            <div class="slide">
-              <img src="images/slideshow/photo-5.jpg" srcset="images/slideshow/photo-5-800.jpg 800w, images/slideshow/photo-5-1200.jpg 1200w, images/slideshow/photo-5.jpg 1441w" sizes="100vw" width="1441" height="2048" decoding="async" alt="Prashant — photography" loading="lazy" />
-            </div>
-            <div class="slide">
-              <img src="images/slideshow/photo-6.jpg" srcset="images/slideshow/photo-6-800.jpg 800w, images/slideshow/photo-6-1200.jpg 1200w, images/slideshow/photo-6.jpg 1286w" sizes="100vw" width="1286" height="2048" decoding="async" alt="Prashant — photography" loading="lazy" />
-            </div>
-          </div>
-          <div class="hero-photo-fade"></div>
+            <figcaption class="stage-caption">
+              <span class="stage-count">04 / 04</span>
+              <strong class="stage-title" data-en="Prashant Captures — photography business site" data-jp="Prashant Captures — 写真撮影の公式サイト">Prashant Captures — photography business site</strong>
+              <span class="stage-sub" data-en="Bilingual portfolio with booking inquiries" data-jp="撮影予約の問い合わせができるバイリンガルサイト">Bilingual portfolio with booking inquiries</span>
+              <span class="stage-stack">HTML · CSS · JavaScript · GSAP</span>
+              <a class="stage-link" href="https://photography-site-bay-three.vercel.app/" target="_blank" rel="noopener"><span data-en="Visit live site" data-jp="公開サイトを見る">Visit live site</span> <span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
         </div>
+        <div class="stage-tabs" role="tablist" aria-label="Choose a project"><button class="stage-tab is-active" role="tab" aria-selected="true" aria-controls="stage-slide-0" type="button"><span class="stage-tab-label">MEGA</span><span class="stage-tab-bar" aria-hidden="true"></span></button><button class="stage-tab" role="tab" aria-selected="false" aria-controls="stage-slide-1" type="button"><span class="stage-tab-label">N1 Daily</span><span class="stage-tab-bar" aria-hidden="true"></span></button><button class="stage-tab" role="tab" aria-selected="false" aria-controls="stage-slide-2" type="button"><span class="stage-tab-label">CIT World</span><span class="stage-tab-bar" aria-hidden="true"></span></button><button class="stage-tab" role="tab" aria-selected="false" aria-controls="stage-slide-3" type="button"><span class="stage-tab-label">Photography</span><span class="stage-tab-bar" aria-hidden="true"></span></button></div>
       </div>
 
     </div>
@@ -114,8 +165,8 @@
         <div class="about-text">
           <p class="eyebrow" data-en="01 — About" data-jp="01 — プロフィール">01 — About</p>
           <h2 class="section-heading" data-en="Building things<br><em>on the internet</em>" data-jp="インターネット上でものを作る">Building things<br><em>on the internet</em></h2>
-          <p data-en="I'm an IT student at a junior college in Osaka, Japan, graduating March 2027. I'm Nepali, 21 years old, fluent in English and Japanese." data-jp="大阪の短期大学でITを学んでいます。2027年3月卒業予定。ネパール出身、21歳。英語と日本語が堪能です。">I'm an IT student at a junior college in Osaka, Japan, graduating March 2027. I'm Nepali, 21 years old, fluent in English and Japanese.</p>
-          <p data-en="I build websites — for restaurants, for artists, for people who need a real online presence. I also photograph people. The two aren't so different — both are about showing someone at their best." data-jp="レストランやアーティスト、オンラインでの存在感が必要な人のためにウェブサイトを制作しています。また、人物写真も撮影しています。どちらも、その人の最高の姿を引き出すという点では同じだと思っています。">I build websites — for restaurants, for artists, for people who need a real online presence. I also photograph people. The two aren't so different — both are about showing someone at their best.</p>
+          <p data-en="I&#x27;m an IT student at a junior college in Osaka, Japan, graduating in March 2027. I&#x27;m from Nepal and fluent in English and Japanese." data-jp="大阪の短期大学で情報処理を学んでいます（2027年3月卒業予定）。ネパール出身で、英語と日本語が堪能です。">I'm an IT student at a junior college in Osaka, Japan, graduating in March 2027. I'm from Nepal and fluent in English and Japanese.</p>
+          <p data-en="I build full-stack web apps — from the website and admin system a family-run restaurant runs on every day, to the study tools I use on my own commute. I also photograph people. Both jobs are about the same thing: showing someone at their best." data-jp="家族経営のレストランが毎日使う公式サイトと管理システムから、自分が通学中に使う学習アプリまで、フルスタックのウェブアプリを開発しています。人物写真も撮影しています。どちらも「その人の最高の姿を見せる」という点で同じ仕事だと考えています。">I build full-stack web apps — from the website and admin system a family-run restaurant runs on every day, to the study tools I use on my own commute. I also photograph people. Both jobs are about the same thing: showing someone at their best.</p>
           <div class="lang-row">
             <span class="lang-chip">🇬🇧 English</span>
             <span class="lang-chip">🇯🇵 日本語</span>
@@ -132,8 +183,8 @@
                 <span class="stat-label" data-en="Years building" data-jp="年間の制作経験">Years building</span>
               </div>
               <div class="stat">
-                <span class="stat-num">4</span>
-                <span class="stat-label" data-en="Languages spoken" data-jp="話せる言語">Languages spoken</span>
+                <span class="stat-num">10+</span>
+                <span class="stat-label" data-en="Projects live" data-jp="公開中の作品">Projects live</span>
               </div>
               <div class="stat">
                 <span class="stat-num">2027</span>
@@ -155,188 +206,106 @@
   <section class="section projects" id="projects">
     <div class="container">
       <p class="eyebrow" data-en="02 — Projects" data-jp="02 — プロジェクト">02 — Projects</p>
-      <h2 class="section-heading" data-en="Everything I've Built" data-jp="制作した作品一覧">Everything I've Built</h2>
+      <h2 class="section-heading" data-en="Selected Work" data-jp="主な制作実績">Selected Work</h2>
+      <p class="section-lead" data-en="Real products first: a restaurant system in daily use, a study app I rely on, and my graduation project." data-jp="まずは実際に使われているもの。毎日稼働するレストランのシステム、自分が頼っている学習アプリ、そして卒業研修。">Real products first: a restaurant system in daily use, a study app I rely on, and my graduation project.</p>
 
-      <!-- FEATURED PROJECTS (2 cards) -->
       <div class="projects-main-grid">
-
-        <!-- Photography Portfolio — FEATURED -->
-        <article class="project-card project-card--featured">
-          <div class="project-preview project-preview--photo">
-            <img src="images/photography-preview.jpg" srcset="images/photography-preview-800.jpg 800w, images/photography-preview-1200.jpg 1200w, images/photography-preview.jpg 1513w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" width="1513" height="2048" decoding="async" alt="Portrait session near Osaka station" class="preview-img" loading="lazy">
-            <div class="preview-overlay" aria-hidden="true"></div>
-            <span class="preview-title">Prashant Captures</span>
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span class="badge badge--gold" data-en="Featured" data-jp="注目作品">Featured</span>
-              <span class="project-year">2024</span>
+          <article class="project-card project-card--featured">
+            <div class="project-preview project-preview--shot"><img src="images/showcase/mega-desktop.jpg" srcset="images/showcase/mega-desktop-800.jpg 800w, images/showcase/mega-desktop.jpg 1440w" sizes="(max-width: 768px) 100vw, 66vw" width="1440" height="900" alt="MEGA restaurant website" class="preview-img" style="object-position:center top" loading="lazy" decoding="async"></div>
+            <div class="project-body">
+              <div class="project-meta"><span class="badge badge--gold" data-en="Live" data-jp="公開中">Live</span><span class="badge badge--outline" data-en="Real business" data-jp="実店舗">Real business</span><span class="project-year">2026</span></div>
+              <h3 class="project-name">MEGA — Restaurant Website &amp; Admin System</h3>
+              <p class="project-desc" data-en="The official website of a family-run Indian &amp;amp; Nepali restaurant in Higashi-Osaka, and the system behind it. The menu, prices for each delivery platform, news and opening hours are edited in a login-protected admin that works on a phone — the public site reads from the same PostgreSQL database, so there is no separate CMS. Bilingual JP / EN, with sales stats in the admin." data-jp="東大阪の家族経営インド・ネパール料理店の公式サイトと、それを支える管理システム。メニュー、デリバリー各社ごとの価格、お知らせ、営業時間を、スマホでも使えるログイン付き管理画面から編集でき、公開サイトは同じPostgreSQLデータベースから表示します。別のCMSは不要。日英対応、売上データの管理機能付き。">The official website of a family-run Indian &amp; Nepali restaurant in Higashi-Osaka, and the system behind it. The menu, prices for each delivery platform, news and opening hours are edited in a login-protected admin that works on a phone — the public site reads from the same PostgreSQL database, so there is no separate CMS. Bilingual JP / EN, with sales stats in the admin.</p>
+              <div class="tag-row"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL</span><span>Tailwind CSS</span><span>Vercel</span></div>
+              <div class="project-links"><a href="https://indiannepalirestaurant.com/" target="_blank" rel="noopener" class="plink plink--live"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span data-en="indiannepalirestaurant.com" data-jp="indiannepalirestaurant.com">indiannepalirestaurant.com</span></a><span class="plink-note"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-en="Code private (client)" data-jp="コード非公開（クライアント案件）">Code private (client)</span></span></div>
             </div>
-            <h3 class="project-name">Photography Portfolio Site</h3>
-            <p class="project-desc" data-en="Bilingual (EN/JP) photography portfolio with GSAP scroll animations, lightbox gallery, and Lenis smooth scroll. Built from scratch — no frameworks." data-jp="GSAP スクロールアニメーション、ライトボックスギャラリー、Lenis スムーススクロールを備えたバイリンガル（英語/日本語）写真ポートフォリオ。フレームワークなし、フルスクラッチ制作。">Bilingual (EN/JP) photography portfolio with GSAP scroll animations, lightbox gallery, and Lenis smooth scroll. Built from scratch — no frameworks.</p>
-            <div class="tag-row">
-              <span>HTML</span><span>CSS</span><span>JavaScript</span><span>GSAP</span><span>Lenis</span><span>Bilingual</span>
+          </article>
+          <article class="project-card">
+            <div class="project-preview project-preview--shot"><img src="images/showcase/n1-phone.jpg" width="600" height="1298" alt="N1 Daily study app on a phone" class="preview-img" style="object-position:center top" loading="lazy" decoding="async"></div>
+            <div class="project-body">
+              <div class="project-meta"><span class="badge badge--gold" data-en="Live" data-jp="公開中">Live</span><span class="project-year">2026</span></div>
+              <h3 class="project-name">N1 Daily — Adaptive JLPT Study App</h3>
+              <p class="project-desc" data-en="A study app I built to pass JLPT N1 and use every day on the train. It works offline as a PWA and syncs my answers to GitHub; every night an AI pipeline analyses my mistakes and writes the next day&#x27;s questions. XP, streaks and a kanji-matching game, with headless-Chrome smoke tests before each deploy." data-jp="JLPT N1合格のために作り、毎日の通学電車で使っている学習アプリ。PWAでオフライン対応、解答はGitHubに同期。毎晩AIパイプラインが間違いを分析し、翌日の問題を作成します。XP・連続記録・漢字マッチゲーム付き。デプロイ前にヘッドレスChromeで自動テスト。">A study app I built to pass JLPT N1 and use every day on the train. It works offline as a PWA and syncs my answers to GitHub; every night an AI pipeline analyses my mistakes and writes the next day's questions. XP, streaks and a kanji-matching game, with headless-Chrome smoke tests before each deploy.</p>
+              <div class="tag-row"><span>JavaScript</span><span>PWA</span><span>Service Worker</span><span>Node.js</span><span>GitHub API</span><span>Puppeteer</span></div>
+              <div class="project-links"><a href="https://n1-daily.vercel.app/" target="_blank" rel="noopener" class="plink plink--live"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span data-en="Open App" data-jp="アプリを開く">Open App</span></a><a href="https://github.com/Prashantsubedi12/n1-daily" target="_blank" rel="noopener" class="plink plink--gh"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg> GitHub</a></div>
             </div>
-            <div class="project-links">
-              <a href="https://photography-site-bay-three.vercel.app/" target="_blank" rel="noopener" class="plink plink--live">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                <span data-en="Live Site" data-jp="公開サイト">Live Site</span>
-              </a>
-              <a href="https://github.com/Prashantsubedi12/photography-site" target="_blank" rel="noopener" class="plink plink--gh">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
-                GitHub
-              </a>
+          </article>
+          <article class="project-card">
+            <div class="project-preview project-preview--code" aria-hidden="true">
+              <div class="code-window">
+                <div class="code-bar"><span class="browser-dots"><i></i><i></i><i></i></span><span>motion_detect.py</span></div>
+<pre><code><span class="c-k">gray</span> = cv2.cvtColor(frame,
+          cv2.COLOR_RGB2GRAY)
+<span class="c-k">diff</span> = cv2.absdiff(gray, prev_frame)
+_, <span class="c-k">thresh</span> = cv2.threshold(diff,
+          <span class="c-n">NOISE_LEVEL</span>, 255,
+          cv2.THRESH_BINARY)
+<span class="c-c"># changed pixels &gt; THRESHOLD → motion</span></code></pre>
+              </div>
             </div>
-          </div>
-        </article>
-
-        <!-- Restaurant -->
-        <article class="project-card">
-          <div class="project-preview project-preview--restaurant">
-            <img src="images/restaurant-preview.jpg" srcset="images/restaurant-preview-800.jpg 800w, images/restaurant-preview-1200.jpg 1200w, images/restaurant-preview.jpg 1536w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" width="1536" height="2048" decoding="async" alt="Indian Nepali Restaurant MEGA — Osaka" class="preview-img" loading="lazy">
-            <div class="preview-overlay" aria-hidden="true"></div>
-            <span class="preview-title">MEGA Restaurant</span>
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span class="badge badge--coming" data-en="Coming Soon" data-jp="近日公開">Coming Soon</span>
-              <span class="project-year">2025</span>
+            <div class="project-body">
+              <div class="project-meta"><span class="badge badge--coming" data-en="In progress" data-jp="制作中">In progress</span><span class="project-year">2026</span></div>
+              <h3 class="project-name">Raspberry Pi Security Camera</h3>
+              <p class="project-desc" data-en="My graduation project: a hardened Linux server on a Raspberry Pi (UFW firewall, key-only SSH, Fail2Ban) that detects motion with OpenCV frame differencing and streams live video to the browser over MJPEG with Tornado. Web UI in progress — final presentation February 2027." data-jp="卒業研修のプロジェクト。Raspberry Pi上にセキュリティを強化したLinuxサーバー（UFWファイアウォール、鍵認証のみのSSH、Fail2Ban）を構築し、OpenCVのフレーム差分で動きを検知、TornadoでMJPEGのライブ映像をブラウザに配信します。現在Web UIを制作中、発表は2027年2月。">My graduation project: a hardened Linux server on a Raspberry Pi (UFW firewall, key-only SSH, Fail2Ban) that detects motion with OpenCV frame differencing and streams live video to the browser over MJPEG with Tornado. Web UI in progress — final presentation February 2027.</p>
+              <div class="tag-row"><span>Python</span><span>OpenCV</span><span>Raspberry Pi</span><span>Linux</span><span>Tornado</span><span>Bash</span></div>
+              <div class="project-links"><span class="plink-note"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-en="Code private (university project)" data-jp="コード非公開（大学のプロジェクト）">Code private (university project)</span></span></div>
             </div>
-            <h3 class="project-name">Indian Nepali Restaurant MEGA</h3>
-            <p class="project-desc" data-en="Website built for a family-run Indian & Nepali restaurant in Osaka. Full menu, location info, and warm branding — all custom built." data-jp="大阪にあるインド・ネパール料理の家族経営レストランのために制作したウェブサイト。メニュー、アクセス情報、温かみのあるブランディングをすべてカスタム制作。">Website built for a family-run Indian & Nepali restaurant in Osaka. Full menu, location info, and warm branding — all custom built.</p>
-            <div class="tag-row">
-              <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </article>
+          <article class="project-card project-card--featured">
+            <div class="project-preview project-preview--shot"><img src="images/showcase/photo-desktop.jpg" srcset="images/showcase/photo-desktop-800.jpg 800w, images/showcase/photo-desktop.jpg 1440w" sizes="(max-width: 768px) 100vw, 66vw" width="1440" height="900" alt="Prashant Captures photography website" class="preview-img" style="object-position:center top" loading="lazy" decoding="async"></div>
+            <div class="project-body">
+              <div class="project-meta"><span class="badge badge--gold" data-en="Live" data-jp="公開中">Live</span><span class="project-year">2026</span></div>
+              <h3 class="project-name">Prashant Captures — Photography Business Site</h3>
+              <p class="project-desc" data-en="The site for my photography work: bilingual JP / EN, galleries with a lightbox, a Shichi-Go-San landing page with booking inquiries, a preset store and responsive images with location data stripped for privacy. Hand-written HTML, CSS and JavaScript — no framework." data-jp="自分の写真撮影の公式サイト。日英対応、ライトボックス付きギャラリー、七五三撮影の予約問い合わせページ、プリセットストア、プライバシーのため位置情報を削除したレスポンシブ画像。HTML・CSS・JavaScriptをフレームワークなしで手書き。">The site for my photography work: bilingual JP / EN, galleries with a lightbox, a Shichi-Go-San landing page with booking inquiries, a preset store and responsive images with location data stripped for privacy. Hand-written HTML, CSS and JavaScript — no framework.</p>
+              <div class="tag-row"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GSAP</span><span>Vercel</span></div>
+              <div class="project-links"><a href="https://photography-site-bay-three.vercel.app/" target="_blank" rel="noopener" class="plink plink--live"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span data-en="Live Site" data-jp="公開サイト">Live Site</span></a><a href="https://github.com/Prashantsubedi12/photography-site" target="_blank" rel="noopener" class="plink plink--gh"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg> GitHub</a></div>
             </div>
-            <div class="project-links">
-              <a href="https://maps.app.goo.gl/qdvXjimvfLZbdRxm6" target="_blank" rel="noopener" class="plink plink--maps">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                <span data-en="View on Maps" data-jp="地図で見る">View on Maps</span>
-              </a>
-              <span class="plink-note" data-en="Site deploying soon" data-jp="近日公開予定">Site deploying soon</span>
-            </div>
-          </div>
-        </article>
-
+          </article>
       </div>
 
-      <!-- MORE PROJECTS (7 cards) -->
       <div class="projects-more">
         <h3 class="more-projects-label" data-en="More Projects" data-jp="その他のプロジェクト">More Projects</h3>
         <div class="projects-more-grid">
-
-          <!-- Space Game -->
           <article class="project-card">
-            <div class="project-preview project-preview--space">
-              <canvas class="stars-canvas" id="starsCanvas" aria-hidden="true"></canvas>
-              <span class="preview-title preview-title--space">Space Game</span>
-            </div>
+            <div class="project-preview project-preview--typo typo--yaoki" aria-hidden="true"><span class="typo-main">八起き</span><span class="typo-sub">YAOKI</span></div>
             <div class="project-body">
-              <div class="project-meta">
-                <span class="project-year">2025</span>
-              </div>
-              <h3 class="project-name">Space Game</h3>
-              <p class="project-desc" data-en="A browser-based space game built during a mini hackathon with limited time. My first ever game — developed with AI tools, focused on fast delivery and fun gameplay." data-jp="限られた時間で行われたミニハッカソン中に制作したブラウザゲーム。AIツールを活用して開発した初めてのゲームで、素早いデリバリーと楽しいゲームプレイを重視しました。">A browser-based space game built during a mini hackathon with limited time. My first ever game — developed with AI tools, focused on fast delivery and fun gameplay.</p>
-              <div class="tag-row">
-                <span>HTML</span><span>JavaScript</span><span>CSS</span>
-              </div>
-              <div class="project-links">
-                <a href="https://space-game-amber.vercel.app/" target="_blank" rel="noopener" class="plink plink--live">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                  <span data-en="Live Demo" data-jp="デモを見る">Live Demo</span>
-                </a>
-                <a href="https://github.com/Prashantsubedi12/Space-Game" target="_blank" rel="noopener" class="plink plink--gh">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
-                  GitHub
-                </a>
-              </div>
+              <div class="project-meta"><span class="badge badge--coming" data-en="In development" data-jp="開発中">In development</span><span class="project-year">2026</span></div>
+              <h3 class="project-name">Yaoki — JLPT App for Everyone</h3>
+              <p class="project-desc" data-en="The multi-user successor to N1 Daily: JLPT N5–N1 practice in 5-minute scenes. A spaced-repetition scheduler (FSRS) runs on the device, so no AI call is needed per question; accounts on Supabase; tested with Vitest and Playwright." data-jp="N1 Dailyを多人数向けに発展させたアプリ。N5〜N1を5分単位のシーンで学習。間隔反復アルゴリズム（FSRS）を端末上で動かすため、問題ごとのAI呼び出しが不要。アカウントはSupabase、テストはVitestとPlaywright。">The multi-user successor to N1 Daily: JLPT N5–N1 practice in 5-minute scenes. A spaced-repetition scheduler (FSRS) runs on the device, so no AI call is needed per question; accounts on Supabase; tested with Vitest and Playwright.</p>
+              <div class="tag-row"><span>React</span><span>TypeScript</span><span>Vite</span><span>Supabase</span><span>FSRS</span><span>Playwright</span></div>
+              <div class="project-links"><span class="plink-note"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-en="Not public yet" data-jp="未公開">Not public yet</span></span></div>
             </div>
           </article>
-
-          <!-- Maze Escape -->
           <article class="project-card">
-            <div class="project-preview">
-              <img src="images/projects/maze-escape.png" alt="Maze Escape Game" class="preview-img" loading="lazy">
-              <div class="preview-overlay" aria-hidden="true"></div>
-            </div>
+            <div class="project-preview project-preview--shot"><img src="images/showcase/cit-desktop.jpg" srcset="images/showcase/cit-desktop-800.jpg 800w, images/showcase/cit-desktop.jpg 1440w" sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" width="1440" height="900" alt="CIT World project site" class="preview-img" style="object-position:center top" loading="lazy" decoding="async"></div>
             <div class="project-body">
-              <div class="project-meta">
-                <span class="project-year">2025</span>
-              </div>
-              <h3 class="project-name">Maze Escape</h3>
-              <p class="project-desc" data-en="A 2-player competitive maze game originally written in C for college. Ported to the browser — each player races through a randomly generated maze to reach the goal in the shortest time and fewest steps." data-jp="大学の授業でC言語で書いた2人用対戦迷路ゲームをブラウザに移植。プレイヤーはランダム生成された迷路を最短時間・最少ステップでゴールを目指して競います。">A 2-player competitive maze game originally written in C for college. Ported to the browser — each player races through a randomly generated maze to reach the goal in the shortest time and fewest steps.</p>
-              <div class="tag-row">
-                <span>C Language</span><span>JavaScript</span><span>HTML</span>
-              </div>
-              <div class="project-links">
-                <a href="https://my-profile-template-svelte-sigma.vercel.app/maze-escape.html" target="_blank" rel="noopener" class="plink plink--live">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                  <span data-en="Play Game" data-jp="ゲームをプレイ">Play Game</span>
-                </a>
-                <a href="https://github.com/Prashantsubedi12/Maze-Escape-Game" target="_blank" rel="noopener" class="plink plink--gh">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
-                  GitHub
-                </a>
-              </div>
+              <div class="project-meta"><span class="badge badge--outline" data-en="Team project" data-jp="チーム">Team project</span><span class="project-year">2026</span></div>
+              <h3 class="project-name">CIT World — Campus Archive Project</h3>
+              <p class="project-desc" data-en="Project site for a student-led plan to preserve our college campus digitally: 360° photos, iPhone LiDAR scans and a Unity AR app that brings the old campus back on a phone. Bilingual, with scroll-triggered animations." data-jp="学生主体で大学のキャンパスをデジタル保存するプロジェクトのサイト。360°写真、iPhoneのLiDARスキャン、スマホで旧キャンパスを再現するUnityのARアプリ。日英対応、スクロール連動アニメーション付き。">Project site for a student-led plan to preserve our college campus digitally: 360° photos, iPhone LiDAR scans and a Unity AR app that brings the old campus back on a phone. Bilingual, with scroll-triggered animations.</p>
+              <div class="tag-row"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Unity (planned)</span></div>
+              <div class="project-links"><a href="https://cit-world-project.vercel.app/" target="_blank" rel="noopener" class="plink plink--live"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span data-en="Live Site" data-jp="公開サイト">Live Site</span></a></div>
             </div>
           </article>
-
-          <!-- Mosaic Camera -->
           <article class="project-card">
-            <div class="project-preview">
-              <img src="images/projects/mosaic-camera.png" alt="Mosaic Camera" class="preview-img" loading="lazy">
-              <div class="preview-overlay" aria-hidden="true"></div>
-            </div>
+            <div class="project-preview project-preview--typo typo--keigo" aria-hidden="true"><span class="typo-main">敬語</span><span class="typo-sub">KEIGO AI</span></div>
             <div class="project-body">
-              <div class="project-meta">
-                <span class="project-year">2025</span>
-              </div>
-              <h3 class="project-name">Mosaic Camera</h3>
-              <p class="project-desc" data-en="A webcam interactive art tool built in Processing for 情報処理基礎実験. Ported to the browser — hold the mouse or press any key to shatter your live camera feed into mosaic blocks. Drag to control block size and color tone." data-jp="情報処理基礎実験のためにProcessingで制作したウェブカメラのインタラクティブアートツール。ブラウザに移植済み。マウスを押すかキーを押すと、ライブカメラ映像がモザイクブロックに砕け散ります。ドラッグでブロックサイズと色調を調整できます。">A webcam interactive art tool built in Processing for 情報処理基礎実験. Ported to the browser — hold the mouse or press any key to shatter your live camera feed into mosaic blocks. Drag to control block size and color tone.</p>
-              <div class="tag-row">
-                <span>Processing</span><span>JavaScript</span><span>WebRTC</span>
-              </div>
-              <div class="project-links">
-                <a href="https://my-profile-template-svelte-sigma.vercel.app/mosaic-cam.html" target="_blank" rel="noopener" class="plink plink--live">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                  <span data-en="Try It" data-jp="試してみる">Try It</span>
-                </a>
-                <a href="https://github.com/Prashantsubedi12/Processing-mosaic-" target="_blank" rel="noopener" class="plink plink--gh">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
-                  GitHub
-                </a>
-              </div>
+              <div class="project-meta"><span class="project-year">2026</span></div>
+              <h3 class="project-name">Keigo Email Assistant</h3>
+              <p class="project-desc" data-en="Turns casual English or Japanese into a polite Japanese business email, with an English translation and a line-by-line explanation of every honorific. Each user brings their own Anthropic API key, which stays only in their browser." data-jp="カジュアルな英語・日本語を、丁寧なビジネス敬語メールに変換。英訳と、敬語表現ごとの解説付き。APIキーは各ユーザーが自分のものを使い、ブラウザ内にだけ保存されます。">Turns casual English or Japanese into a polite Japanese business email, with an English translation and a line-by-line explanation of every honorific. Each user brings their own Anthropic API key, which stays only in their browser.</p>
+              <div class="tag-row"><span>Claude API</span><span>Python</span><span>HTML</span><span>JavaScript</span></div>
+              <div class="project-links"><a href="https://github.com/Prashantsubedi12/Keigo-AI" target="_blank" rel="noopener" class="plink plink--gh"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg> GitHub</a></div>
             </div>
           </article>
-
-          <!-- Binary Adventure -->
           <article class="project-card">
-            <div class="project-preview">
-              <img src="images/projects/binary-adventure.png" alt="Binary Adventure" class="preview-img" loading="lazy">
-              <div class="preview-overlay" aria-hidden="true"></div>
-            </div>
+            <div class="project-preview project-preview--shot"><img src="images/showcase/data-desktop.jpg" srcset="images/showcase/data-desktop-800.jpg 800w, images/showcase/data-desktop.jpg 1440w" sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" width="1440" height="900" alt="Data Literacy Playground" class="preview-img" style="object-position:center top" loading="lazy" decoding="async"></div>
             <div class="project-body">
-              <div class="project-meta">
-                <span class="project-year">2025</span>
-              </div>
-              <h3 class="project-name">Binary Adventure</h3>
-              <p class="project-desc" data-en="An interactive browser-based platform for learning binary numbers from scratch. Flip light bulbs, toggle magic boxes, play a prize guessing game, and watch an 8-bit counter machine — then test your knowledge with a 10-question quiz." data-jp="2進数をゼロから学べるインタラクティブなブラウザ学習プラットフォーム。電球を切り替え、マジックボックスをトグルし、賞品当てゲームをプレイし、8ビットカウンターマシンを見る — そして10問クイズで知識を試そう。">An interactive browser-based platform for learning binary numbers from scratch. Flip light bulbs, toggle magic boxes, play a prize guessing game, and watch an 8-bit counter machine — then test your knowledge with a 10-question quiz.</p>
-              <div class="tag-row">
-                <span>HTML</span><span>JavaScript</span><span>CSS</span>
-              </div>
-              <div class="project-links">
-                <a href="https://my-profile-template-svelte-sigma.vercel.app/binary-adventure.html" target="_blank" rel="noopener" class="plink plink--live">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                  <span data-en="Play" data-jp="プレイ">Play</span>
-                </a>
-                <a href="https://github.com/Prashantsubedi12/binary-learning-project" target="_blank" rel="noopener" class="plink plink--gh">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
-                  GitHub
-                </a>
-              </div>
+              <div class="project-meta"><span class="project-year">2026</span></div>
+              <h3 class="project-name">Data Literacy Playground</h3>
+              <p class="project-desc" data-en="A bilingual (JP / EN) learning playground for a university data-literacy course: weekly lessons, a hands-on lab, a boss quiz and a cheat sheet." data-jp="大学のデータリテラシー授業のための日英バイリンガル学習サイト。週ごとのレッスン、実践ラボ、ボスクイズ、チートシート。">A bilingual (JP / EN) learning playground for a university data-literacy course: weekly lessons, a hands-on lab, a boss quiz and a cheat sheet.</p>
+              <div class="tag-row"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+              <div class="project-links"><a href="https://data-literacy-playground.vercel.app/" target="_blank" rel="noopener" class="plink plink--live"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span data-en="Live Demo" data-jp="デモを見る">Live Demo</span></a><a href="https://github.com/Prashantsubedi12/data-literacy-playground" target="_blank" rel="noopener" class="plink plink--gh"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg> GitHub</a></div>
             </div>
           </article>
-
-          <!-- Python Adventure -->
           <article class="project-card">
             <div class="project-preview">
               <img src="images/projects/python-adventure.png" alt="Python Adventure" class="preview-img" loading="lazy">
@@ -363,11 +332,111 @@
               </div>
             </div>
           </article>
-
-          <!-- Early Work divider -->
+          <article class="project-card">
+            <div class="project-preview">
+              <img src="images/projects/binary-adventure.png" alt="Binary Adventure" class="preview-img" loading="lazy">
+              <div class="preview-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-year">2025</span>
+              </div>
+              <h3 class="project-name">Binary Adventure</h3>
+              <p class="project-desc" data-en="An interactive browser-based platform for learning binary numbers from scratch. Flip light bulbs, toggle magic boxes, play a prize guessing game, and watch an 8-bit counter machine — then test your knowledge with a 10-question quiz." data-jp="2進数をゼロから学べるインタラクティブなブラウザ学習プラットフォーム。電球を切り替え、マジックボックスをトグルし、賞品当てゲームをプレイし、8ビットカウンターマシンを見る — そして10問クイズで知識を試そう。">An interactive browser-based platform for learning binary numbers from scratch. Flip light bulbs, toggle magic boxes, play a prize guessing game, and watch an 8-bit counter machine — then test your knowledge with a 10-question quiz.</p>
+              <div class="tag-row">
+                <span>HTML</span><span>JavaScript</span><span>CSS</span>
+              </div>
+              <div class="project-links">
+                <a href="https://my-profile-template-svelte-sigma.vercel.app/binary-adventure.html" target="_blank" rel="noopener" class="plink plink--live">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  <span data-en="Play" data-jp="プレイ">Play</span>
+                </a>
+                <a href="https://github.com/Prashantsubedi12/Binary--learning-platform" target="_blank" rel="noopener" class="plink plink--gh">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-preview project-preview--space">
+              <canvas class="stars-canvas" id="starsCanvas" aria-hidden="true"></canvas>
+              <span class="preview-title preview-title--space">Space Game</span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-year">2025</span>
+              </div>
+              <h3 class="project-name">Space Game</h3>
+              <p class="project-desc" data-en="A browser-based space game built during a mini hackathon with limited time. My first ever game — developed with AI tools, focused on fast delivery and fun gameplay." data-jp="限られた時間で行われたミニハッカソン中に制作したブラウザゲーム。AIツールを活用して開発した初めてのゲームで、素早いデリバリーと楽しいゲームプレイを重視しました。">A browser-based space game built during a mini hackathon with limited time. My first ever game — developed with AI tools, focused on fast delivery and fun gameplay.</p>
+              <div class="tag-row">
+                <span>HTML</span><span>JavaScript</span><span>CSS</span>
+              </div>
+              <div class="project-links">
+                <a href="https://space-game-amber.vercel.app/" target="_blank" rel="noopener" class="plink plink--live">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  <span data-en="Live Demo" data-jp="デモを見る">Live Demo</span>
+                </a>
+                <a href="https://github.com/Prashantsubedi12/Space-Game" target="_blank" rel="noopener" class="plink plink--gh">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-preview">
+              <img src="images/projects/maze-escape.png" alt="Maze Escape Game" class="preview-img" loading="lazy">
+              <div class="preview-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-year">2025</span>
+              </div>
+              <h3 class="project-name">Maze Escape</h3>
+              <p class="project-desc" data-en="A 2-player competitive maze game originally written in C for college. Ported to the browser — each player races through a randomly generated maze to reach the goal in the shortest time and fewest steps." data-jp="大学の授業でC言語で書いた2人用対戦迷路ゲームをブラウザに移植。プレイヤーはランダム生成された迷路を最短時間・最少ステップでゴールを目指して競います。">A 2-player competitive maze game originally written in C for college. Ported to the browser — each player races through a randomly generated maze to reach the goal in the shortest time and fewest steps.</p>
+              <div class="tag-row">
+                <span>C Language</span><span>JavaScript</span><span>HTML</span>
+              </div>
+              <div class="project-links">
+                <a href="https://my-profile-template-svelte-sigma.vercel.app/maze-escape.html" target="_blank" rel="noopener" class="plink plink--live">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  <span data-en="Play Game" data-jp="ゲームをプレイ">Play Game</span>
+                </a>
+                <a href="https://github.com/Prashantsubedi12/Maze-Escape-Game" target="_blank" rel="noopener" class="plink plink--gh">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-preview">
+              <img src="images/projects/mosaic-camera.png" alt="Mosaic Camera" class="preview-img" loading="lazy">
+              <div class="preview-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-year">2025</span>
+              </div>
+              <h3 class="project-name">Mosaic Camera</h3>
+              <p class="project-desc" data-en="A webcam interactive art tool built in Processing for 情報処理基礎実験. Ported to the browser — hold the mouse or press any key to shatter your live camera feed into mosaic blocks. Drag to control block size and color tone." data-jp="情報処理基礎実験のためにProcessingで制作したウェブカメラのインタラクティブアートツール。ブラウザに移植済み。マウスを押すかキーを押すと、ライブカメラ映像がモザイクブロックに砕け散ります。ドラッグでブロックサイズと色調を調整できます。">A webcam interactive art tool built in Processing for 情報処理基礎実験. Ported to the browser — hold the mouse or press any key to shatter your live camera feed into mosaic blocks. Drag to control block size and color tone.</p>
+              <div class="tag-row">
+                <span>Processing</span><span>JavaScript</span><span>WebRTC</span>
+              </div>
+              <div class="project-links">
+                <a href="https://my-profile-template-svelte-sigma.vercel.app/mosaic-cam.html" target="_blank" rel="noopener" class="plink plink--live">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  <span data-en="Try It" data-jp="試してみる">Try It</span>
+                </a>
+                <a href="https://github.com/Prashantsubedi12/Processing-mosaic-" target="_blank" rel="noopener" class="plink plink--gh">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
           <div class="more-projects-divider" data-en="Early Work" data-jp="初期作品">Early Work</div>
-
-          <!-- Movie Ranking -->
           <article class="project-card">
             <div class="project-preview">
               <img src="images/projects/movie-ranking.png" alt="Movie Ranking Project" class="preview-img" loading="lazy">
@@ -391,8 +460,6 @@
               </div>
             </div>
           </article>
-
-          <!-- Birthday Invite -->
           <article class="project-card">
             <div class="project-preview">
               <img src="images/projects/birthday-invite.png" alt="Birthday Invite Project" class="preview-img" loading="lazy">
@@ -416,7 +483,6 @@
               </div>
             </div>
           </article>
-
         </div>
       </div>
 
@@ -428,64 +494,24 @@
     <div class="container">
       <p class="eyebrow" data-en="03 — Skills" data-jp="03 — スキル">03 — Skills</p>
       <h2 class="section-heading" data-en="Tech Stack" data-jp="技術スタック">Tech Stack</h2>
+      <p class="section-lead" data-en="Everything listed here is used in a project above." data-jp="ここに挙げた技術は、すべて上のプロジェクトで使っています。">Everything listed here is used in a project above.</p>
       <div class="skills-grid">
-
-        <div class="skill-item">
-          <div class="skill-icon">
-            <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#E34C26" d="M5.9 27.2L3.655 2h24.69l-2.25 25.197-10.043 2.803z"/><path fill="#EF652A" d="M16 27.858l8.123-2.253 1.917-21.485H16z"/><path fill="#EBEBEB" d="M16 13.407h-4.09l-.282-3.165H16V7.151H8.27l.074.83.759 8.509H16zm0 8.836l-.014.004-3.442-.93-.22-2.465H9.221l.433 4.852 6.332 1.758.014-.004z"/><path fill="#fff" d="M15.989 13.407v3.093h3.806l-.358 4.009-3.448.93v3.216l6.337-1.757.046-.522.726-8.137.076-.832zm0-6.256v3.091h7.466l.062-.694.141-1.567.074-.83z"/></svg>
-          </div>
-          <span>HTML5</span>
+        <div class="skill-group">
+          <h3 class="skill-group-title" data-en="Frontend" data-jp="フロントエンド">Frontend</h3>
+          <ul class="skill-chips"><li class="skill-item">HTML</li><li class="skill-item">CSS</li><li class="skill-item">JavaScript</li><li class="skill-item">TypeScript</li><li class="skill-item">React</li><li class="skill-item">Next.js</li><li class="skill-item">Tailwind CSS</li><li class="skill-item">GSAP</li></ul>
         </div>
-
-        <div class="skill-item">
-          <div class="skill-icon">
-            <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#1572B6" d="M5.9 27.2L3.655 2h24.69l-2.25 25.197-10.043 2.803z"/><path fill="#33A9DC" d="M16 27.858l8.123-2.253 1.917-21.485H16z"/><path fill="#fff" d="M16 13.407h-4.09l-.113-1.277H16V9.039H8.53l.074.83.759 8.509H16zm0 7.717l-.014.004-3.442-.93-.22-2.465H9.221l.433 4.852 6.332 1.758.014-.004z"/><path fill="#EBEBEB" d="M15.989 13.407v3.093h3.449l-.325 3.651-3.124.843v3.23l6.337-1.757.046-.522.726-8.137.076-.832-.015-.169zm0-4.368v3.091h6.77l.056-.628.127-1.633.074-.83z"/></svg>
-          </div>
-          <span>CSS3</span>
+        <div class="skill-group">
+          <h3 class="skill-group-title" data-en="Backend &amp;amp; Data" data-jp="バックエンド・データ">Backend &amp; Data</h3>
+          <ul class="skill-chips"><li class="skill-item">Node.js</li><li class="skill-item">PostgreSQL</li><li class="skill-item">Prisma</li><li class="skill-item">Supabase</li><li class="skill-item">Python</li><li class="skill-item">REST APIs</li><li class="skill-item">JWT auth</li></ul>
         </div>
-
-        <div class="skill-item">
-          <div class="skill-icon">
-            <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#F7DF1E" d="M0 0h32v32H0z"/><path d="M8.93 24.47l2.04-1.235c.393.697.751 1.287 1.611 1.287.823 0 1.341-.322 1.341-1.573v-8.501h2.509v8.538c0 2.591-1.518 3.77-3.734 3.77-2.003 0-3.162-1.038-3.767-2.286M18.32 24.15l2.04-1.182c.537.876 1.235 1.52 2.466 1.52 1.036 0 1.697-.519 1.697-1.234 0-.857-.679-1.162-1.822-1.661l-.626-.269c-1.804-.768-3.003-1.733-3.003-3.77 0-1.877 1.43-3.306 3.663-3.306 1.591 0 2.733.554 3.555 2.003l-1.948 1.251c-.429-.769-.893-1.073-1.608-1.073-.732 0-1.198.465-1.198 1.073 0 .751.465 1.055 1.54 1.519l.625.269c2.126.912 3.325 1.841 3.325 3.932 0 2.254-1.769 3.487-4.147 3.487-2.324 0-3.826-1.109-4.559-2.559"/></svg>
-          </div>
-          <span>JavaScript</span>
+        <div class="skill-group">
+          <h3 class="skill-group-title" data-en="Infra &amp;amp; Testing" data-jp="インフラ・テスト">Infra &amp; Testing</h3>
+          <ul class="skill-chips"><li class="skill-item">Git / GitHub</li><li class="skill-item">Vercel</li><li class="skill-item">Linux (Ubuntu)</li><li class="skill-item">Raspberry Pi</li><li class="skill-item">PWA / Service Worker</li><li class="skill-item">Playwright</li><li class="skill-item">Puppeteer</li><li class="skill-item">Vitest</li></ul>
         </div>
-
-        <div class="skill-item">
-          <div class="skill-icon">
-            <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#F05032" d="M31.4 14.55L17.45.6a2.042 2.042 0 0 0-2.888 0l-2.86 2.86 3.639 3.639a2.426 2.426 0 0 1 3.073 3.088l3.508 3.508a2.427 2.427 0 1 1-1.454 1.367l-3.27-3.27v8.609a2.426 2.426 0 1 1-1.992-.057V11.7a2.426 2.426 0 0 1-1.318-3.188L11.29 4.9.6 15.6a2.042 2.042 0 0 0 0 2.888l13.95 13.95a2.042 2.042 0 0 0 2.888 0l13.968-13.997a2.042 2.042 0 0 0 0-2.888"/></svg>
-          </div>
-          <span>Git</span>
+        <div class="skill-group">
+          <h3 class="skill-group-title" data-en="Also" data-jp="その他">Also</h3>
+          <ul class="skill-chips"><li class="skill-item">C</li><li class="skill-item">Processing</li><li class="skill-item">OpenCV</li><li class="skill-item">Claude API</li><li class="skill-item">Figma</li><li class="skill-item">Lightroom</li></ul>
         </div>
-
-        <div class="skill-item">
-          <div class="skill-icon skill-icon--circle">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="white" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
-          </div>
-          <span>GitHub</span>
-        </div>
-
-        <div class="skill-item">
-          <div class="skill-icon">
-            <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect fill="#0AE448" width="32" height="32" rx="5"/><text x="3.5" y="22" font-size="13" font-weight="900" font-family="sans-serif" fill="#000">GSAP</text></svg>
-          </div>
-          <span>GSAP</span>
-        </div>
-
-        <div class="skill-item">
-          <div class="skill-icon">
-            <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#0ACF83" d="M11 32a5 5 0 0 0 5-5v-5h-5a5 5 0 0 0 0 10z"/><path fill="#A259FF" d="M6 17a5 5 0 0 1 5-5h5v10h-5a5 5 0 0 1-5-5z"/><path fill="#F24E1E" d="M6 7a5 5 0 0 1 5-5h5v10h-5a5 5 0 0 1-5-5z"/><path fill="#FF7262" d="M16 2h5a5 5 0 0 1 0 10h-5z"/><path fill="#1ABCFE" d="M26 17a5 5 0 1 1-10 0 5 5 0 0 1 10 0z"/></svg>
-          </div>
-          <span>Figma</span>
-        </div>
-
-        <div class="skill-item">
-          <div class="skill-icon">
-            <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect fill="#31A8FF" width="32" height="32" rx="4"/><text x="5" y="23" font-size="15" font-weight="700" font-family="sans-serif" fill="#001e36">Lr</text></svg>
-          </div>
-          <span>Lightroom</span>
-        </div>
-
       </div>
     </div>
   </section>

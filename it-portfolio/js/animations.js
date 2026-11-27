@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   gsap.set('.hero-social',     { opacity: 0 });
 
   /* Photo fades in, clearProps removes all inline styles GSAP applies */
-  gsap.from('.hero-photo', {
+  gsap.from('.hero-stage', {
     opacity: 0,
     duration: 0.6,
     delay: 0.2,

@@ -22,11 +22,17 @@ navLinks.querySelectorAll('a').forEach(a => {
 });
 
 /* ---- TYPING EFFECT ---- */
-const roles  = ['Web Developer', 'IT Student in Osaka, Japan', 'Bilingual EN / 日本語', 'Photographer'];
+const rolesByLang = {
+  en: ['Full-stack Web Developer', 'Next.js · TypeScript · Python', 'Bilingual EN / 日本語', 'IT Student in Osaka, Japan'],
+  ja: ['フルスタックWeb開発者', 'Next.js · TypeScript · Python', '日本語 / English 対応', '大阪のIT学生'],
+};
+const currentRoles = () => rolesByLang[document.documentElement.lang === 'ja' ? 'ja' : 'en'];
 let ri = 0, ci = 0, del = false;
 const roleEl = document.getElementById('typedText');
 
 function type() {
+  const roles = currentRoles();
+  if (ri >= roles.length) ri = 0;
   const cur = roles[ri];
   if (!roleEl) return;
   roleEl.textContent = del ? cur.slice(0, ci - 1) : cur.slice(0, ci + 1);
@@ -40,16 +46,70 @@ function type() {
 /* Called from animations.js after hero entrance */
 window._startTyping = type;
 
-/* ---- HERO SLIDESHOW ---- */
-const slides = document.querySelectorAll('.hero-slideshow .slide');
-let currentSlide = 0;
-if (slides.length > 0) {
-  setInterval(() => {
-    slides[currentSlide].classList.remove('active');
-    currentSlide = (currentSlide + 1) % slides.length;
-    slides[currentSlide].classList.add('active');
-  }, 4000);
-}
+/* ---- HERO SHOWCASE (live projects carousel) ---- */
+(function initStage() {
+  const stage = document.querySelector('.hero-stage');
+  if (!stage) return;
+  const slides = [...stage.querySelectorAll('.stage-slide')];
+  const tabs = [...stage.querySelectorAll('.stage-tab')];
+  const INTERVAL = 6000;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0, timer = null, hovering = false;
+  stage.style.setProperty('--stage-interval', INTERVAL + 'ms');
+  if (reduce) stage.classList.add('is-static');
+
+  function show(next) {
+    next = (next + slides.length) % slides.length;
+    if (next === current) return;
+    const prev = slides[current];
+    prev.classList.add('is-leaving');
+    setTimeout(() => prev.classList.remove('is-leaving'), 900);
+    slides.forEach((s, i) => {
+      const on = i === next;
+      s.classList.toggle('is-active', on);
+      s.setAttribute('aria-hidden', String(!on));
+      s.querySelectorAll('a').forEach(a => { a.tabIndex = on ? 0 : -1; });
+      tabs[i].classList.toggle('is-active', on);
+      tabs[i].setAttribute('aria-selected', String(on));
+    });
+    current = next;
+  }
+  function stop() { clearInterval(timer); timer = null; }
+  function start() {
+    stop();
+    if (reduce || document.hidden || hovering) return;
+    timer = setInterval(() => show(current + 1), INTERVAL);
+  }
+  /* restart the active progress bar after a pause */
+  function replayBar() {
+    const bar = tabs[current];
+    bar.classList.remove('is-active'); void bar.offsetWidth; bar.classList.add('is-active');
+  }
+
+  slides.forEach((s, i) => s.querySelectorAll('a').forEach(a => { a.tabIndex = i === 0 ? 0 : -1; }));
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => { show(i); replayBar(); start(); }));
+  stage.querySelector('.stage-tabs').addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    show(current + (e.key === 'ArrowRight' ? 1 : -1));
+    tabs[current].focus(); replayBar(); start();
+  });
+  stage.addEventListener('mouseenter', () => { hovering = true; stage.classList.add('is-paused'); stop(); });
+  stage.addEventListener('mouseleave', () => { hovering = false; stage.classList.remove('is-paused'); replayBar(); start(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) replayBar(); start(); });
+  let sx = null;
+  stage.addEventListener('touchstart', e => { sx = e.changedTouches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) { show(current + (dx < 0 ? 1 : -1)); replayBar(); start(); }
+  }, { passive: true });
+  /* Hidden slides are lazy; once the page has loaded, fetch them so each one is ready before it slides in. */
+  const warm = () => stage.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+  if (document.readyState === 'complete') warm(); else window.addEventListener('load', warm, { once: true });
+  requestAnimationFrame(replayBar);
+  start();
+})();
 
 /* ---- STAR CANVAS (Space Game card) ---- */
 (function initStars() {
@@ -97,6 +157,9 @@ if (slides.length > 0) {
 function applyItLanguage(lang) {
   document.querySelectorAll('[data-en]').forEach(el => {
     el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.jp;
+  });
+  document.querySelectorAll('[data-label-en]').forEach(el => {
+    el.setAttribute('aria-label', lang === 'en' ? el.dataset.labelEn : el.dataset.labelJp);
   });
   const btn = document.getElementById('itLangToggle');
   if (btn) btn.textContent = lang === 'en' ? '日本語' : 'English';
