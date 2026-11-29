@@ -578,7 +578,7 @@ button { font-family: inherit; }
 
 .stage-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   margin-left: 9%;
 }
@@ -1010,6 +1010,15 @@ button { font-family: inherit; }
   padding: 12px 0 4px;
   border-top: 1px solid var(--border);
   margin-top: 8px;
+}
+
+/* Desktop (3 per row): a 6-track grid lets the two-card rows sit centred instead of leaving a hole on the right.
+   Centred: the pair right before "Early Work", and the Early Work pair. */
+@media (min-width: 1025px) {
+  .projects-more-grid { grid-template-columns: repeat(6, 1fr); }
+  .projects-more-grid > .project-card { grid-column: span 2; }
+  .projects-more-grid > .project-card:nth-child(3n+1):has(+ .project-card + .more-projects-divider),
+  .projects-more-grid > .more-projects-divider + .project-card:nth-last-child(2) { grid-column: 2 / span 2; }
 }
 
 /* Smaller preview height for more-grid cards */
