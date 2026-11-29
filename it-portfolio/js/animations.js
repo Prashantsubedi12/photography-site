@@ -2,18 +2,27 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  /* ---- LENIS ---- */
-  const lenis = new Lenis({
-    duration: 0.8,
-    easing: (t) => 1 - Math.pow(1 - t, 3),
-    smoothWheel: true,
-    wheelMultiplier: 1.2,
-    touchMultiplier: 2,
-    infinite: false,
-  });
-  gsap.ticker.add(time => lenis.raf(time * 1000));
-  gsap.ticker.lagSmoothing(0);
-  lenis.on('scroll', ScrollTrigger.update);
+  /* ---- LENIS (smooth wheel scrolling) ---- */
+  /* Skipped for reduced motion: those visitors get plain native scrolling. */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.Lenis && !reduceMotion) {
+    const lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1 });
+    gsap.ticker.add(time => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+    lenis.on('scroll', ScrollTrigger.update);
+
+    /* In-page links (#about, #projects…) glide through Lenis instead of jumping */
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const id = link.getAttribute('href');
+        const target = id === '#' ? null : document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        lenis.scrollTo(target, { duration: 1.1 });
+        history.replaceState(null, '', id);
+      });
+    });
+  }
 
   /* ---- REGISTER ---- */
   gsap.registerPlugin(ScrollTrigger, SplitText);
