@@ -148,6 +148,7 @@
   align-items: baseline;
   gap: 0.75rem;
   margin-bottom: 0.5rem;
+  padding-right: 1.5rem; /* room for the selected tick */
 }
 .service-card-name {
   font-family: var(--font-heading);
@@ -165,128 +166,7 @@
   line-height: 1.5;
 }
 
-/* ---------- STEP 2: CALENDAR ---------- */
-.calendar {
-  max-width: 420px;
-  margin: 0 auto;
-  background: var(--color-bg-white);
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 1.25rem;
-}
-.calendar-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-}
-.calendar-month {
-  font-family: var(--font-heading);
-  font-size: 1.2rem;
-  color: var(--color-text-dark);
-}
-.calendar-nav {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1.5px solid var(--color-border);
-  background: transparent;
-  cursor: pointer;
-  font-size: 1.1rem;
-  color: var(--color-brown);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: var(--transition);
-}
-.calendar-nav:hover:not(:disabled) {
-  background: var(--color-brown);
-  color: var(--color-bg-primary);
-  border-color: var(--color-brown);
-}
-.calendar-nav:disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
-}
-.calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-}
-.calendar-dow {
-  text-align: center;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-tan);
-  padding: 0.4rem 0;
-}
-.calendar-day {
-  aspect-ratio: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  background: transparent;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  color: var(--color-text-dark);
-  cursor: pointer;
-  transition: var(--transition);
-}
-.calendar-day:hover:not(:disabled):not(.is-selected) {
-  background: #EFE7D8;
-}
-.calendar-day.is-selected {
-  background: var(--color-brown);
-  color: var(--color-bg-primary);
-  font-weight: 600;
-}
-.calendar-day:disabled,
-.calendar-day.is-empty {
-  color: #C4BBAA;
-  cursor: not-allowed;
-  background: transparent;
-}
-.calendar-day.is-empty {
-  visibility: hidden;
-}
-.calendar-legend {
-  text-align: center;
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
-  margin-top: 0.9rem;
-}
-
-/* ---------- STEP 3: TIME SLOTS ---------- */
-.time-grid {
-  display: grid;
-  gap: 1rem;
-}
-.time-card-name {
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
-  color: var(--color-text-dark);
-  margin-bottom: 0.15rem;
-}
-.time-card-range {
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
-}
-.time-card-note {
-  display: inline-block;
-  margin-top: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-brown);
-  background: #F0E7D6;
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-}
-
-/* ---------- STEP 4: LOCATIONS ---------- */
+/* ---------- STEP 2: LOCATIONS ---------- */
 .location-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -316,7 +196,7 @@
   line-height: 1.5;
 }
 
-/* ---------- STEP 5: DETAILS FORM ---------- */
+/* ---------- STEP 3: DETAILS FORM ---------- */
 .booking-form {
   max-width: 560px;
   margin: 0 auto;
@@ -382,7 +262,7 @@
 }
 .radio-opt input { width: auto; accent-color: var(--color-brown); }
 
-/* ---------- STEP 6: CONFIRMATION ---------- */
+/* ---------- STEP 4: REVIEW AND SEND ---------- */
 .summary-card {
   max-width: 560px;
   margin: 0 auto 1.75rem;
@@ -428,6 +308,39 @@
   color: var(--color-text-muted);
   font-size: 0.92rem;
   margin-bottom: 1.5rem;
+}
+
+.send-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.send-options .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  text-align: center;
+}
+.send-hint {
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+.instagram-status {
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--color-bg-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+}
+.instagram-status textarea { margin: 0.75rem 0; }
+.instagram-status a {
+  color: var(--color-brown);
+  text-decoration: underline;
 }
 
 /* ---------- NAV BUTTONS ---------- */
@@ -481,7 +394,7 @@
   margin-bottom: 1.75rem;
 }
 
-/* ---------- FREE-TEXT SECTION (steps 3 & 4) ---------- */
+/* ---------- FREE-TEXT SECTION (step 2) ---------- */
 .flow-freetext {
   margin-top: 1.5rem;
 }
@@ -540,11 +453,15 @@
     grid-template-columns: 1fr;
     gap: 0;
   }
+  .send-options { grid-template-columns: minmax(0, 1fr); }
   .booking-nav .btn { min-width: 0; flex: 1; }
   .summary-value { font-size: 0.88rem; }
 }
 
 .booking-email {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
   margin: 0.5rem 0 1.5rem;
 }
 
@@ -565,9 +482,15 @@
   white-space: pre-wrap;
 }
 
-.time-card-name,
 .location-name,
 .location-jp,
 .location-desc {
   display: block;
+}
+
+/* Breathing room where a heading sits directly above cards or fields */
+.step-heading + .service-grid,
+.step-heading + .booking-form,
+.step-heading + .summary-card {
+  margin-top: 1.25rem;
 }
