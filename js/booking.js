@@ -1,4 +1,4 @@
-/* Six-step photography inquiry. Formspree receives requests for manual review. */
+/* Four-step photography inquiry, sent by email (Formspree) or pasted into an Instagram DM. */
 (() => {
   const flow = document.getElementById('bookingSteps');
   if (!flow) return;
@@ -11,23 +11,23 @@
   const error = byId('bookingError');
   const success = byId('bookingSuccess');
   const successText = byId('successText');
+  const instagram = byId('instagramBooking');
+  const instagramStatus = byId('instagramStatus');
+  const instagramMessage = byId('instagramMessage');
   const nameInput = byId('b-name');
   const emailInput = byId('b-email');
   const peopleInput = byId('b-people');
-  const timeInput = byId('ft-time');
   const locationInput = byId('ft-location');
   const stepHeading = step => steps[step - 1].querySelector('.step-heading');
   const lang = () => document.documentElement.lang === 'ja' ? 'jp' : 'en';
-  const locale = () => lang() === 'jp' ? 'ja-JP' : 'en-US';
   const tr = (en, jp) => lang() === 'jp' ? jp : en;
 
   let step = 1;
   let service;
-  let date;
-  let time;
   let location;
   let status = 'idle';
   let receipt;
+  let copied;
 
   function updateProgress() {
     byId('progressLabel').textContent = tr(`Step ${step} of ${steps.length}`, `ステップ ${step} / ${steps.length}`);
@@ -44,8 +44,7 @@
     step = nextStep;
     steps.forEach((panel, index) => panel.classList.toggle('is-active', index === step - 1));
     updateProgress();
-    if (step === 2) renderCalendar();
-    if (step === 6) buildSummary();
+    if (step === steps.length) buildSummary();
     if (focus) focusHeading(stepHeading(step));
   }
 
@@ -66,6 +65,11 @@
     return invalid.length === 0;
   }
 
+  // Clear an error as soon as the visitor fixes the field.
+  [nameInput, emailInput, peopleInput].forEach(input => input.addEventListener('input', () => {
+    if (input.validity.valid && input.value.trim()) showFieldError(input, false);
+  }));
+
   function validateChoice(value, input, key) {
     const invalid = !value && !input.value.trim();
     const message = flow.querySelector(`[data-err="${key}"]`);
@@ -77,10 +81,8 @@
 
   flow.querySelectorAll('[data-next]').forEach(button => {
     button.addEventListener('click', () => {
-      if (step === 2 && !validateDate()) return;
-      if (step === 3 && !validateChoice(time, timeInput, 'time')) return;
-      if (step === 4 && !validateChoice(location, locationInput, 'location')) return;
-      if (step === 5 && !validateDetails()) return;
+      if (step === 2 && !validateChoice(location, locationInput, 'location')) return;
+      if (step === 3 && !validateDetails()) return;
       showStep(step + 1);
     });
   });
@@ -124,93 +126,7 @@
     service = card;
     steps[0].querySelector('[data-next]').disabled = false;
   });
-  wireCards('.time-card', card => { time = card; }, timeInput, 'time');
   wireCards('.location-card', card => { location = card; }, locationInput, 'location');
-
-  // Represent Osaka civil dates at UTC midnight so a visitor's timezone
-  // cannot shift the date they request or change which days count as past.
-  const tokyoDate = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit',
-  });
-  function today() {
-    const parts = Object.fromEntries(tokyoDate.formatToParts().map(({ type, value }) => [type, value]));
-    return Date.UTC(+parts.year, +parts.month - 1, +parts.day);
-  }
-
-  let month = new Date(today());
-  month.setUTCDate(1);
-  const calDays = byId('calDays');
-  const calPrev = byId('calPrev');
-  const calNext = byId('calNext');
-  const dateNext = steps[1].querySelector('[data-next]');
-
-  function formatDate(value, options = { dateStyle: 'full' }) {
-    return new Intl.DateTimeFormat(locale(), { ...options, timeZone: 'UTC' }).format(value);
-  }
-
-  function updateSelectedDate() {
-    byId('calSelected').textContent = date ? tr(`Preferred date: ${formatDate(date)}`, `ご希望日：${formatDate(date)}`) : '';
-    dateNext.disabled = !date;
-  }
-
-  function renderCalendar() {
-    const min = today();
-    const year = month.getUTCFullYear();
-    const monthIndex = month.getUTCMonth();
-    const lastDay = new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
-    byId('calMonth').textContent = formatDate(month, { year: 'numeric', month: 'long' });
-    byId('calDow').replaceChildren(...Array.from({ length: 7 }, (_, day) => {
-      const label = document.createElement('span');
-      label.className = 'calendar-dow';
-      label.textContent = formatDate(Date.UTC(2024, 0, 7 + day), { weekday: 'short' });
-      return label;
-    }));
-
-    const days = document.createDocumentFragment();
-    for (let i = 0; i < month.getUTCDay(); i++) {
-      const blank = document.createElement('span');
-      blank.className = 'calendar-day is-empty';
-      days.append(blank);
-    }
-    for (let day = 1; day <= lastDay; day++) {
-      const value = Date.UTC(year, monthIndex, day);
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'calendar-day';
-      button.textContent = day;
-      button.setAttribute('aria-label', formatDate(value));
-      button.disabled = value < min;
-      setSelected(button, date === value);
-      button.addEventListener('click', () => {
-        calDays.querySelectorAll('[aria-pressed="true"]').forEach(selected => setSelected(selected, false));
-        date = value;
-        setSelected(button, true);
-        updateSelectedDate();
-      });
-      days.append(button);
-    }
-    calDays.replaceChildren(days);
-    calPrev.disabled = Date.UTC(year, monthIndex + 1, 1) <= min;
-    updateSelectedDate();
-  }
-
-  function changeMonth(offset) {
-    month.setUTCMonth(month.getUTCMonth() + offset);
-    renderCalendar();
-    if (calPrev.disabled && offset < 0) calNext.focus();
-  }
-  calPrev.addEventListener('click', () => changeMonth(-1));
-  calNext.addEventListener('click', () => changeMonth(1));
-
-  function validateDate() {
-    if (date >= today()) return true;
-    date = undefined;
-    month = new Date(today());
-    month.setUTCDate(1);
-    showStep(2);
-    byId('calSelected').textContent = tr('Please choose today or a future date.', '本日以降の日付をお選びください。');
-    return false;
-  }
 
   function getDetails() {
     const japanese = lang() === 'jp';
@@ -219,9 +135,6 @@
     const language = flow.querySelector('input[name="langpref"]:checked').value;
     return {
       session: `${serviceName} · ${price}`,
-      date: formatDate(date),
-      dateIso: new Date(date).toISOString().slice(0, 10),
-      time: time ? `${japanese ? time.dataset.timeJp : time.dataset.time} (${time.dataset.range})` : timeInput.value.trim(),
       location: location ? (japanese ? location.dataset.locJp : location.dataset.loc) : locationInput.value.trim(),
       name: nameInput.value.trim(),
       email: emailInput.value.trim(),
@@ -231,12 +144,10 @@
     };
   }
 
-  function buildSummary() {
+  function getRows() {
     const details = getDetails();
     const rows = [
       [tr('Session', '撮影内容'), details.session],
-      [tr('Preferred date (JST)', '希望日（日本時間）'), details.date],
-      [tr('Preferred time (JST)', '希望時間（日本時間）'), details.time],
       [tr('Location', '撮影場所'), details.location],
       [tr('Name', 'お名前'), details.name],
       [tr('Email', 'メール'), details.email],
@@ -244,8 +155,12 @@
       [tr('Reply language', '返信言語'), details.language],
     ];
     if (details.notes) rows.push([tr('Notes', '備考'), details.notes]);
+    return rows;
+  }
 
-    byId('summaryCard').replaceChildren(...rows.map(([label, value]) => {
+  function buildSummary() {
+    instagramStatus.hidden = true;
+    byId('summaryCard').replaceChildren(...getRows().map(([label, value]) => {
       const row = document.createElement('div');
       row.className = 'summary-row';
       const term = document.createElement('dt');
@@ -262,7 +177,7 @@
   function updateSubmission() {
     const sending = status === 'sending';
     submit.disabled = sending || status === 'sent';
-    steps[5].querySelector('[data-back]').disabled = sending;
+    steps[steps.length - 1].querySelector('[data-back]').disabled = sending;
     submit.textContent = sending ? tr('Sending…', '送信中…') : submit.dataset[lang()];
     const messages = {
       failed: tr('We couldn’t verify delivery. Check your email for a reply, retry, or contact me by email above.',
@@ -274,14 +189,14 @@
     error.classList.toggle('is-shown', Boolean(error.textContent));
     if (receipt) {
       successText.textContent = tr(
-        `Thanks, ${receipt.name}. I’ll reply to ${receipt.email} to discuss your preferred date, location and price before confirming the session.`,
-        `${receipt.name} 様、ご相談ありがとうございます。${receipt.email} 宛に、日程・撮影場所・料金についてご連絡します。その後、ご予約を確定します。`,
+        `Thanks, ${receipt.name}. I’ll reply to ${receipt.email} so we can talk through your session and choose a date together.`,
+        `${receipt.name} 様、ご相談ありがとうございます。${receipt.email} 宛にご連絡しますので、撮影内容や日程を一緒に決めていきましょう。`,
       );
     }
   }
 
   submit.addEventListener('click', async () => {
-    if (status === 'sending' || status === 'sent' || !validateDate()) return;
+    if (status === 'sending' || status === 'sent') return;
     const details = getDetails();
     status = 'sending';
     updateSubmission();
@@ -294,8 +209,6 @@
         body: JSON.stringify({
           _subject: `Photography inquiry — ${service.dataset.service}`,
           Session: details.session,
-          Date: `${details.dateIso} (JST)`,
-          Time: details.time,
           Location: details.location,
           Name: details.name,
           email: details.email,
@@ -331,10 +244,31 @@
     }
   });
 
+  function updateInstagramStatus() {
+    byId('instagramStatusText').textContent = copied
+      ? tr('Copied! Paste this message into our Instagram chat and send it.', 'コピーしました。InstagramのDMに貼り付けて送信してください。')
+      : tr('Please copy this message and paste it into our Instagram chat.', 'このメッセージをコピーし、InstagramのDMに貼り付けて送信してください。');
+  }
+
+  // The link itself opens the chat. Copy synchronously, before the new tab
+  // takes focus, because the async clipboard API fails in an unfocused page.
+  instagram.addEventListener('click', () => {
+    instagramMessage.value = [
+      tr('Hi Prashant! I’d like to ask about a photo session.', 'プラシャントさん、こんにちは。撮影について相談したいです。'),
+      '',
+      ...getRows().map(([label, value]) => tr(`${label}: ${value}`, `${label}：${value}`)),
+    ].join('\n');
+    instagramStatus.hidden = false;
+    instagramMessage.focus({ preventScroll: true });
+    instagramMessage.select();
+    instagramMessage.setSelectionRange(0, instagramMessage.value.length);
+    try { copied = document.execCommand('copy'); } catch { copied = false; }
+    updateInstagramStatus();
+  });
+
   document.addEventListener('site:language', () => {
     updateProgress();
-    if (step === 2) renderCalendar();
-    if (step === 6 && !receipt) buildSummary();
+    if (step === steps.length && !receipt) buildSummary();
     updateSubmission();
   });
 

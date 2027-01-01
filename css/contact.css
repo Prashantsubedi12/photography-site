@@ -264,7 +264,7 @@ a.contact-detail-value:hover {
 /* ---------- BOOKING FLOW EMBED ---------- */
 .booking-flow { width: 100%; }
 
-/* Keep the flow's step-5 fields boxed (override contact.css underline inputs) */
+/* Keep the flow's details fields boxed (override contact.css underline inputs) */
 .booking-flow .booking-form label {
   text-transform: none;
   letter-spacing: 0.03em;
@@ -288,13 +288,23 @@ a.contact-detail-value:hover {
 .booking-flow .booking-form textarea::placeholder {
   font-style: normal;
 }
-.booking-flow .radio-opt { text-transform: none; }
+.booking-flow .radio-opt { text-transform: none; white-space: nowrap; }
+.booking-flow .booking-form .radio-opt { margin-bottom: 0; }
+/* Real radio buttons, not the boxed text-field style above */
+.booking-flow .booking-form .radio-opt input {
+  appearance: auto;
+  -webkit-appearance: auto;
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  padding: 0;
+}
 .booking-flow .booking-progress { max-width: 100%; margin: 0 0 1.75rem; padding: 0; }
 .booking-flow .booking-nav { max-width: 100%; }
 .booking-flow .summary-card,
 .booking-flow .almost,
-.booking-flow .booking-form,
-.booking-flow .calendar { margin-left: 0; margin-right: 0; }
+.booking-flow .booking-form { margin-left: 0; margin-right: 0; }
+.booking-flow .almost,
 .booking-flow .step-heading,
 .booking-flow .step-sub { text-align: left; }
 .booking-flow .booking-success { text-align: left; align-items: flex-start; margin: 1rem 0; padding: 1rem 0; }
